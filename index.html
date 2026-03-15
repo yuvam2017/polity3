@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UPSC PT365 – Governance & Social Issues | Notes + MCQs</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, sans-serif; background: #f4f6f9; color: #222; font-size: 14px; }
+
+  /* HEADER */
+  .header { background: #1a237e; color: #fff; padding: 16px 24px; }
+  .header h1 { font-size: 20px; margin-bottom: 4px; }
+  .header p { font-size: 12px; color: #c5cae9; }
+
+  /* TABS */
+  .tabs { display: flex; background: #283593; padding: 0 24px; }
+  .tab-btn { padding: 12px 24px; background: none; border: none; color: #c5cae9; font-size: 14px; font-weight: bold; cursor: pointer; border-bottom: 3px solid transparent; }
+  .tab-btn.active { color: #fff; border-bottom: 3px solid #ffeb3b; }
+
+  /* LAYOUT */
+  .container { max-width: 1100px; margin: 0 auto; padding: 20px 16px; }
+  .layout { display: flex; gap: 20px; }
+
+  /* SIDEBAR */
+  .sidebar { width: 200px; flex-shrink: 0; }
+  .sidebar-inner { background: #fff; border-radius: 8px; border: 1px solid #ddd; overflow: hidden; position: sticky; top: 10px; }
+  .sidebar-title { background: #e8eaf6; padding: 10px 14px; font-size: 11px; font-weight: bold; color: #3949ab; text-transform: uppercase; letter-spacing: 1px; }
+  .sidebar-btn { display: block; width: 100%; text-align: left; padding: 9px 14px; border: none; background: none; cursor: pointer; font-size: 12px; border-left: 3px solid transparent; color: #444; transition: all 0.15s; border-bottom: 1px solid #f0f0f0; }
+  .sidebar-btn:hover { background: #f0f4ff; }
+  .sidebar-btn.active { background: #e8eaf6; border-left: 3px solid #3f51b5; color: #1a237e; font-weight: bold; }
+  .sidebar-btn .sec-id { font-weight: bold; color: #3f51b5; margin-right: 4px; }
+
+  /* NOTES CONTENT */
+  .content { flex: 1; }
+  .section-card { background: #fff; border-radius: 8px; border: 1px solid #ddd; overflow: hidden; margin-bottom: 16px; }
+  .section-header { background: #3f51b5; color: #fff; padding: 14px 20px; }
+  .section-header h2 { font-size: 17px; }
+  .section-header .sec-num { color: #ffeb3b; margin-right: 6px; }
+  .section-body { padding: 16px 20px; }
+  .block { margin-bottom: 20px; }
+  .block-heading { font-size: 13px; font-weight: bold; color: #3f51b5; padding-bottom: 6px; border-bottom: 1px solid #e0e0e0; margin-bottom: 10px; }
+  .point { padding: 6px 10px; margin-bottom: 5px; border-radius: 5px; font-size: 13px; line-height: 1.6; background: #f8f9ff; border-left: 3px solid #c5cae9; }
+  .point.trap { background: #fff3f3; border-left: 3px solid #e53935; color: #b71c1c; }
+  .trap-badge { display: inline-block; background: #e53935; color: #fff; font-size: 10px; font-weight: bold; padding: 1px 6px; border-radius: 3px; margin-right: 6px; vertical-align: middle; }
+
+  /* NAV BUTTONS */
+  .nav-btns { display: flex; justify-content: space-between; margin-top: 12px; }
+  .nav-btn { padding: 8px 18px; border: none; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: bold; }
+  .nav-btn.prev { background: #e0e0e0; color: #333; }
+  .nav-btn.next { background: #3f51b5; color: #fff; }
+
+  /* MCQ TAB */
+  .mcq-controls { background: #fff; border-radius: 8px; border: 1px solid #ddd; padding: 16px 20px; margin-bottom: 20px; display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; }
+  .mcq-controls label { font-size: 11px; font-weight: bold; color: #666; display: block; margin-bottom: 4px; text-transform: uppercase; }
+  .mcq-controls select, .mcq-controls input { padding: 7px 12px; border: 1px solid #ccc; border-radius: 5px; font-size: 13px; background: #fafafa; }
+  .mcq-controls input { min-width: 200px; }
+  .btn { padding: 8px 18px; border: none; border-radius: 5px; cursor: pointer; font-size: 13px; font-weight: bold; }
+  .btn-green { background: #43a047; color: #fff; }
+  .btn-grey { background: #e0e0e0; color: #333; }
+  .score-box { margin-top: 12px; padding: 10px 16px; border-radius: 6px; font-weight: bold; font-size: 15px; }
+  .score-good { background: #e8f5e9; border: 1px solid #66bb6a; color: #2e7d32; }
+  .score-bad { background: #ffebee; border: 1px solid #ef9a9a; color: #c62828; }
+  .mcq-count { font-size: 12px; color: #888; margin-top: 6px; }
+
+  .mcq-card { background: #fff; border-radius: 8px; border: 1px solid #ddd; padding: 18px 20px; margin-bottom: 14px; }
+  .mcq-card.correct { border-color: #66bb6a; }
+  .mcq-card.wrong { border-color: #ef9a9a; }
+  .mcq-meta { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; align-items: center; }
+  .mcq-num { font-size: 12px; font-weight: bold; color: #3f51b5; background: #e8eaf6; padding: 2px 8px; border-radius: 4px; }
+  .mcq-sec { font-size: 11px; background: #fff8e1; color: #f57f17; padding: 2px 8px; border-radius: 4px; font-weight: bold; }
+  .mcq-trap-tag { font-size: 11px; background: #ffebee; color: #c62828; padding: 2px 8px; border-radius: 4px; font-weight: bold; }
+  .mcq-q { font-size: 14px; font-weight: bold; color: #222; line-height: 1.6; margin-bottom: 14px; }
+  .options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+  .opt-btn { text-align: left; padding: 8px 14px; background: #f8f9ff; border: 1px solid #c5cae9; border-radius: 5px; cursor: pointer; font-size: 13px; color: #333; transition: all 0.15s; line-height: 1.4; }
+  .opt-btn:hover { background: #e8eaf6; }
+  .opt-btn.selected { background: #e3f2fd; border-color: #1976d2; color: #0d47a1; }
+  .opt-btn.correct-ans { background: #e8f5e9; border-color: #43a047; color: #1b5e20; font-weight: bold; }
+  .opt-btn.wrong-ans { background: #ffebee; border-color: #ef5350; color: #b71c1c; }
+  .opt-label { font-weight: bold; margin-right: 6px; }
+  .check-btn { padding: 6px 16px; background: #1976d2; color: #fff; border: none; border-radius: 5px; cursor: pointer; font-size: 12px; font-weight: bold; }
+  .explanation { margin-top: 12px; padding: 12px 14px; background: #fffde7; border-radius: 6px; border: 1px solid #ffe082; }
+  .exp-title { font-size: 11px; font-weight: bold; color: #f57f17; margin-bottom: 4px; }
+  .exp-text { font-size: 12.5px; color: #333; line-height: 1.6; margin-bottom: 8px; }
+  .trap-title { font-size: 11px; font-weight: bold; color: #c62828; margin-bottom: 4px; }
+  .trap-text { font-size: 12.5px; color: #b71c1c; line-height: 1.5; }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  @media (max-width: 700px) {
+    .layout { flex-direction: column; }
+    .sidebar { width: 100%; }
+    .sidebar-inner { position: static; }
+    .options { grid-template-columns: 1fr; }
+    .mcq-controls { flex-direction: column; }
+    .mcq-controls input { min-width: unset; width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🎯 UPSC PT365 — Governance &amp; Social Issues</h1>
+  <p>Sections 8.1 – 8.18 | Trap-Themed Notes + 150 Numbered MCQs</p>
+</div>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('notes')">📚 NOTES</button>
+  <button class="tab-btn" onclick="switchTab('mcqs')">🧠 MCQs (150)</button>
+</div>
+
+<!-- ==================== NOTES TAB ==================== -->
+<div id="tab-notes" class="tab-content active">
+<div class="container">
+<div class="layout">
+
+  <div class="sidebar">
+    <div class="sidebar-inner">
+      <div class="sidebar-title">Sections</div>
+      <div id="sidebar-links"></div>
+    </div>
+  </div>
+
+  <div class="content" id="notes-content"></div>
+
+</div>
+</div>
+</div>
+
+<!-- ==================== MCQs TAB ==================== -->
+<div id="tab-mcqs" class="tab-content">
+<div class="container">
+  <div class="mcq-controls">
+    <div>
+      <label>Filter by Section</label>
+      <select id="mcq-filter" onchange="renderMcqs()">
+        <option value="all">All Sections</option>
+      </select>
+    </div>
+    <div>
+      <label>Search</label>
+      <input type="text" id="mcq-search" placeholder="Search questions..." oninput="renderMcqs()">
+    </div>
+    <div>
+      <label>&nbsp;</label>
+      <button class="btn btn-green" onclick="submitAll()">Submit All</button>
+    </div>
+    <div>
+      <label>&nbsp;</label>
+      <button class="btn btn-grey" onclick="resetQuiz()">Reset</button>
+    </div>
+  </div>
+  <div id="score-display"></div>
+  <div id="mcq-count" class="mcq-count"></div>
+  <div id="mcq-list"></div>
+</div>
+</div>
+
+<script>
+// ============================================================
+// DATA
+// ============================================================
+const sections = [
+  {
+    id: "8.1", title: "Census 2027",
+    blocks: [
+      { heading: "📋 Key Details", points: [
+        "Two phases: (i) Houselisting & Housing Census → Apr–Sep 2026 | (ii) Population Enumeration (PE) → Feb 2027",
+        {t:true, text:"🚨 TRAP: Caste data captured during PE phase ONLY — NOT during houselisting phase"},
+        "First DIGITAL Census → via mobile applications",
+        "CMMS (Census Management & Monitoring System) portal → real-time monitoring",
+        "CaaS (Census-as-a-Service) → delivers machine-readable, actionable data to ministries",
+        "Public option to SELF-ENUMERATE available",
+      ]},
+      { heading: "🏛️ Constitutional & Legal Framework", points: [
+        "Census = UNION subject → Article 246 of the Constitution",
+        "Governed by Census Act, 1948",
+        "Conducted by Registrar General's Office → under Ministry of Home Affairs (MHA)",
+        {t:true, text:"🚨 TRAP: Ministry = MHA (NOT Ministry of Statistics & Programme Implementation)"},
+        "First Census held: 1872 | Last completed: 2011 | 2021 Census: POSTPONED due to COVID-19",
+      ]},
+      { heading: "📌 Registrar General & Census Commissioner", points: [
+        "Appointed under Registration of Births & Deaths Act, 1969",
+        "Ministry: Ministry of Home Affairs",
+        "Functions: Housing & Population Census | Civil Registration System (CRS) | Sample Registration System | National Population Register | Mother Tongue Survey",
+        {t:true, text:"🚨 TRAP: CRS operates under RBD Act 1969 → compulsory registration of births & deaths"},
+      ]},
+    ]
+  },
+  {
+    id: "8.2", title: "Aadhaar",
+    blocks: [
+      { heading: "📋 Features of Aadhaar", points: [
+        "12-digit unique identification number → linked to biometrics → NO duplicates possible",
+        "Issued by UIDAI | Can be deactivated or omitted by UIDAI",
+        {t:true, text:"🚨 TRAP: Does NOT capture caste, religion, income, health, or geography"},
+        {t:true, text:"🚨 TRAP: NOT a proof of citizenship or domicile — only proof of address & identity for residents"},
+        "Scalable technology: data stored centrally; authentication possible from anywhere in India",
+        "UID-enabled Bank Account → secure, low-cost Electronic Benefit Transfers",
+        "Mandatory for benefits/subsidies from Consolidated Fund of India or Consolidated Fund of State (Aadhaar Act 2016)",
+      ]},
+      { heading: "⚖️ Constitutionality — Puttaswamy v UoI (2018)", points: [
+        "SC affirmed constitutionality of Aadhaar Act, 2016",
+        "Aadhaar metadata: NOT to be stored for more than 6 MONTHS",
+        "Does NOT violate Articles 14, 15, 19, 21",
+        {t:true, text:"🚨 TRAP: Mandatory ONLY for social welfare schemes — CANNOT be forced for bank accounts or mobile/internet connections"},
+        "State CANNOT enter into contracts with private corporations for sharing Aadhaar data (infringes right to privacy)",
+        "IRDAI: Insurers advised NOT to mandatorily seek Aadhaar for KYC; accept only if VOLUNTARILY offered",
+      ]},
+      { heading: "🏢 UIDAI", points: [
+        "Statutory body → established 2016 under Aadhaar Act 2016 | Ministry: MeitY (Electronics & IT)",
+        {t:true, text:"🚨 TRAP: Before 2016, UIDAI was an attached office of Planning Commission (from 2009) — not a statutory body"},
+        "Functions: Issue UIDs | Aadhaar enrolment & authentication | Ensure security & confidentiality | Develop policy for Aadhaar issuance",
+        "News trigger: Agriculture Ministry made Aadhaar mandatory for e-NAM scheme",
+      ]},
+    ]
+  },
+  {
+    id: "8.3", title: "Overseas Citizens of India (OCI)",
+    blocks: [
+      { heading: "📋 About OCI", points: [
+        "Introduced: 2005 via amendment to Citizenship Act, 1955",
+        {t:true, text:"🚨 TRAP: OCI is NOT 'dual citizenship'"},
+        "2015: PIO card scheme MERGED with OCI → all PIO cardholders deemed OCI",
+        {t:true, text:"🚨 TRAP: OCI introduced in 2005; PIO MERGED into OCI in 2015 — two different years"},
+        "Foreign military personnel (serving or retired) = NOT entitled to OCI",
+        "PM announced OCI cards for 6th-generation Indians in Trinidad & Tobago",
+      ]},
+      { heading: "🚫 Restrictions on OCI Cardholders", points: [
+        "NO political rights to vote",
+        "INELIGIBLE for: President (Art 58), Vice-President (Art 66), SC Judge (Art 124), HC Judge (Art 217)",
+        {t:true, text:"🚨 TRAP: Also NOT eligible to be member of Lok Sabha / Rajya Sabha / Legislative Assembly / Legislative Council"},
+        "NOT entitled to equality of opportunity in public employment (Article 16)",
+        "NOT eligible for Union or State public service EXCEPT specific posts designated by Central Govt",
+        "Special approval needed for: research, mountaineering, missionary activities, journalism, visiting Restricted/Protected Areas",
+      ]},
+      { heading: "🔴 Revocation of OCI — Section 7D (Citizenship Act 1955)", points: [
+        "Sentenced to AT LEAST 2 years in prison",
+        "Charge sheet filed for offence punishable with 7 or more years",
+        {t:true, text:"🚨 TRAP: Revocation ≠ Cancellation — different grounds apply. Sentence threshold = 2 yrs; Charge sheet threshold = 7 yrs"},
+        "Cancellation grounds: fraud in registration | disaffection towards Constitution | national security / public interest",
+      ]},
+      { heading: "✅ Eligibility (any foreign national EXCEPT Pakistan/Bangladesh national)", points: [
+        "Was citizen of India on/after 26 Jan 1950",
+        "Was eligible to be citizen of India on 26 Jan 1950",
+        "Belonged to territory that became part of India after 15 Aug 1947",
+        "Child / grandchild / great-grandchild of such citizen",
+        "Minor child whose both parents or one parent is citizen of India",
+        "Foreign-origin spouse of Indian citizen or OCI cardholder (marriage registered ≥ 2 years before application)",
+        {t:true, text:"🚨 TRAP: Bangladesh is also EXCLUDED from OCI (not just Pakistan) — both are absolute exclusions"},
+      ]},
+    ]
+  },
+  {
+    id: "8.4", title: "Immigration & Foreigners (Exemption) Order, 2025",
+    blocks: [
+      { heading: "📋 Exemptions from Passport / Visa", points: [
+        "Indian armed forces on duty",
+        "Indian, Nepali, and Bhutanese citizens at specified borders",
+        "Tibetans with valid registration and special permits",
+        {t:true, text:"🚨 TRAP: Specific religious minorities (Hindus, Sikhs, Buddhists, Jains, Parsis, Christians) from Afghanistan/Bangladesh/Pakistan entered by 31 Dec 2024 — even with INVALID documents"},
+        "Registered Sri Lankan Tamil nationals who took shelter by 9 Jan 2015",
+        "Also exempt: Diplomatic/official passport holders | visa-on-arrival eligible persons | certain foreign military on naval warships",
+      ]},
+      { heading: "🏛️ Immigration & Foreigners Act, 2025 — Key Highlights", points: [
+        {t:true, text:"🚨 TRAP: Consolidates FOUR statutes — Passport (Entry into India) Act 1920 + Registration of Foreigners Act 1939 + Foreigners Act 1946 + Immigration (Carriers' Liability) Act 2000"},
+        "Bureau of Immigration: handles visa issuance, regulates entry/transit/stay/movement of foreigners",
+        "Registration: Mandatory with Registration Officer upon arrival",
+        "Reporting obligations: Carriers, educational & medical institutions must furnish info about foreigners",
+        "Penalty: Entry without valid docs → up to 5 years imprisonment + ₹5 lakh fine, or both",
+        "Arrest: Police of HEAD CONSTABLE rank or above (without warrant)",
+        "Civil authorities can restrict foreigners' access to or order closure of places frequented by them",
+      ]},
+    ]
+  },
+  {
+    id: "8.5", title: "Land Registration System in India",
+    blocks: [
+      { heading: "⚖️ Recent SC Rulings", points: [
+        "Samiullah v. State of Bihar: SC called for fundamental reform in land registration & titling system",
+        "Struck down Bihar's rule making MUTATION PROOF mandatory for property registration",
+        {t:true, text:"🚨 TRAP: Registration = records TRANSACTION only (NOT ownership) — this is the core distinction"},
+        "Mutation = updating revenue records = SEPARATE process that does NOT confer title",
+        "K Gopi v Sub Registrar (2025): Sub-registrars CANNOT check title/ownership — only verify paperwork & voluntary signing",
+      ]},
+      { heading: "🗺️ Types of Land Registration System", points: [
+        "Land = STATE subject | Registration of deeds = CONCURRENT list (Schedule VII)",
+        {t:true, text:"🚨 TRAP: India follows DEEDS system (NOT Torrens/Title system)"},
+        "Deeds system → registration does NOT guarantee title; ownership proven by tracing chain of deeds",
+        "Torrens (Title) system → registration IS conclusive proof of title; owner gets certificate of title",
+      ]},
+      { heading: "💻 DILRMP & Initiatives", points: [
+        "DILRMP: Replace manual presumptive system → digital conclusive land titling (Central Sector Scheme)",
+        {t:true, text:"🚨 TRAP: ULPIN/Bhu-Aadhar = 14-digit alpha-numeric ID (NOT 12 digits like Aadhaar)"},
+        "NGDRS/E-Registration: Online deed entry, payment, appointment, certified copies",
+        "e-Court linkage with land records → faster disposal of cases",
+        "Transliteration: Records of Rights → any 22 languages listed in Schedule VIII",
+        "State portals: Dharani/Bhubharati (Telangana) | Kaveri (Karnataka) | Banglarbhumi (West Bengal)",
+      ]},
+    ]
+  },
+  {
+    id: "8.6", title: "SVAMITVA Scheme",
+    blocks: [
+      { heading: "📋 About SVAMITVA", points: [
+        "Full form: Survey of Villages & Mapping with Improvised Technology in Village Areas",
+        "Launch: 2020 | Completed 5 years in 2025",
+        "Ministry: Panchayati Raj + State Revenue Departments + State PR Departments + Survey of India",
+        {t:true, text:"🚨 TRAP: Key technology partners = Survey of India + NICSI (NOT ISRO or NIC alone)"},
+      ]},
+      { heading: "⚙️ Major Components", points: [
+        "CORS Network (Continuously Operating Reference Stations): ground control points → precise geo-referencing & land demarcation",
+        "Drone Mapping: Survey rural inhabited areas → create accurate property maps → issue ownership rights",
+        "IEC Initiatives: Awareness programmes for local populations about the scheme",
+        "Gram Manchitra Enhancement: Drone-based spatial data → Gram Panchayat Development Planning (GPDP)",
+      ]},
+      { heading: "🎯 Objectives", points: [
+        "Financial Stability: Empowers citizens with property assets",
+        "Accurate Records: Reduces disputes, enables rural planning",
+        "Property Tax: Funds local governance & development",
+        "Survey Infrastructure: Creates GIS maps for government use",
+        "GPDP Preparation: Improves spatial data for planning",
+      ]},
+    ]
+  },
+  {
+    id: "8.7", title: "Tribal Governance",
+    blocks: [
+      { heading: "📜 Sixth Schedule", points: [
+        "Enacted under Article 244(2) based on BARDOLOI COMMITTEE recommendations",
+        "Applicable to: Assam, Meghalaya, Tripura, Mizoram (4 states only)",
+        "Empowers Governor to create ADCs (Autonomous District Councils) & ARCs (Autonomous Regional Councils)",
+        "ADCs: ≤30 members (4 nominated by Governor + 26 elected) | Presently 10 ADCs exist",
+        "ARCs: Covers a specific tribe within a region of the autonomous district",
+        "Powers: Laws on forest management, agriculture, inheritance, marriage, social customs; collect land revenue, taxes, royalties from mineral extraction",
+        {t:true, text:"🚨 TRAP: PESA Act 1996 is NOT applicable to Sixth Schedule areas"},
+      ]},
+      { heading: "📜 Fifth Schedule", points: [
+        "Currently applicable in 10 states",
+        "Administration body: Tribes Advisory Council (TAC) — limited, mostly executive powers",
+        "Governor's powers: Modify laws + establish TAC | Submit annual report to President",
+        "Union Govt: issues directions to state but CANNOT take over total administration (needs Art 356)",
+        "Notification of Scheduled Area: via President's Order | Largest unit = District; Lowest = cluster of villages in Block",
+        {t:true, text:"🚨 TRAP: Samatha v. AP (1997) → transfer of tribal land to private parties for MINING = null and void under Fifth Schedule (not Sixth)"},
+      ]},
+      { heading: "⚖️ Fifth vs Sixth Schedule — Key Differences", points: [
+        "Fifth: 10 states | Admin body: TAC | Powers: mostly executive | PESA: applicable",
+        "Sixth: Assam, Meghalaya, Tripura, Mizoram | Admin body: ADCs & ARCs | Powers: executive + legislative + JUDICIAL | PESA: NOT applicable",
+      ]},
+      { heading: "📌 Scheduled Tribes (ST) — Constitutional Provisions", points: [
+        "Article 342(1): President (after consulting Governor for states) specifies tribes as STs by public notification",
+        "Article 342(2): Parliament can INCLUDE or EXCLUDE tribes from the STs list",
+        {t:true, text:"🚨 TRAP: ST list is STATE/UT SPECIFIC — a community recognised as ST in one state need NOT be recognised in another"},
+      ]},
+      { heading: "🏛️ Other Tribal Governance Framework", points: [
+        "Ministry of Tribal Affairs: established 1999 | Nodal for integrated socio-economic development of STs",
+        "PESA Act, 1996: Empowers Gram Sabhas in Scheduled Areas — authority over natural resources, land transfers, local development",
+        "Customary Tribal Institutions: Adivasi Sabhas / Tribal Panchayats manage culture, resources, dispute resolution",
+      ]},
+      { heading: "🚀 Major Tribal Development Schemes", points: [
+        "PM Janjati Adivasi Nyaya Maha Abhiyan (2023-24): 75 PVTGs | 18 states + 1 UT | 11 interventions by 9 Ministries | 3-year timeframe",
+        "DAJGUA: villages with 500+ tribal pop & 50%+ tribal residents OR 50+ tribal pop in Aspirational Districts",
+        "PM Adi Adarsh Gram Yojana (PMAAGY): covers ~40% tribal population",
+        "Entrepreneurship: Van Dhan Vikas Kendras | PM Janjatiya Vikas Mission | TRIFED/Tribes India outlets",
+        "Development Action Plan for STs: 41 ministries earmark funds annually",
+      ]},
+    ]
+  },
+  {
+    id: "8.7.1", title: "Adi Karmayogi Abhiyan",
+    blocks: [
+      { heading: "📋 About", points: [
+        "National movement for DECENTRALISED tribal leadership & governance ecosystem",
+        "World's LARGEST tribal grassroots leadership programme",
+        "Coverage: 11 crore citizens | 30 States & UTs | 550 tribal-dominated districts",
+        "Part of Janjatiya Gaurav Varsh (15 Nov 2024 – 15 Nov 2025) → commemorate Bhagwan Birsa Munda's 150th birthday",
+      ]},
+      { heading: "🎯 Key Objectives", points: [
+        "Train & mobilize 20 lakh tribal changemakers across 1 lakh villages",
+        "Facilitate Village Vision 2030 Planning & Development Action Plan",
+        "Promote last-mile convergence & effective service delivery",
+      ]},
+      { heading: "🔺 Three Pillars of Leadership", points: [
+        "Adi Karmayogi: Government officers (State to Village level)",
+        "Aadi Sahayogi: Youth leaders, teachers, doctors, social workers",
+        "Aadi Saathi: SHG members, tribal leaders, volunteers, cultural icons",
+        {t:true, text:"🚨 TRAP: Aadi Saathi = GRASSROOTS level (not Aadi Sahayogi which is professionals)"},
+      ]},
+      { heading: "🏘️ Tribal Village Vision 2030 Declaration", points: [
+        "Village-level planning: education, health, livelihoods, social & financial inclusion, infrastructure",
+        "Adi Sewa Kendras: Every village → single-window service centres",
+        "Adi Sewa Samay: Villagers contribute 1 hour/week voluntary service",
+        "Multi-Dept Convergence: Tribal Welfare + Rural Dev + Women & Child + Jal Shakti + School Education + Forest",
+        "Special Gram Sabhas held across 1 lakh tribal-dominated villages and Tolas",
+      ]},
+    ]
+  },
+  {
+    id: "8.7.2", title: "Forest Rights Act, 2006",
+    blocks: [
+      { heading: "📋 About FRA", points: [
+        "Full name: Scheduled Tribes & Other Traditional Forest Dwellers (Recognition of Forest Rights) Act, 2006",
+        "Completed 20 years in 2026",
+        "Nodal agency: Ministry of Tribal Affairs (MoTA) + State Tribal Departments",
+        "Rights Holders: Forest-dwelling STs + OTFDs",
+        {t:true, text:"🚨 TRAP: OTFD = member/community residing in forest for AT LEAST 3 GENERATIONS prior to 13 December 2005"},
+      ]},
+      { heading: "🌿 Rights Granted Under FRA", points: [
+        "LAND: Rights over forest land (up to 4 hectares)",
+        "LIVE: Rights of self-cultivation and habitation for livelihood",
+        "MFP: Rights to collect minor forest produce",
+        "GRAZE: Grazing rights for livestock",
+        "MANAGE: Rights to protect and manage forests",
+        "MORE: Other community rights",
+        {t:true, text:"🚨 TRAP: All rights are HERITABLE (not transferable/sellable) | JOINTLY REGISTERED in both spouses' names | EXEMPT from prior clearances under Forest Conservation Act 1980"},
+      ]},
+      { heading: "🏛️ Implementation Bodies", points: [
+        "Gram Sabha: Verifies claims via FRC (Forest Rights Committees) based on customary practices & long-term occupation",
+        "SDLC (Sub-Divisional Level Committee): Reviews claims",
+        {t:true, text:"🚨 TRAP: DLC (District Level Committee) = FINAL APPROVING AUTHORITY (not Gram Sabha or SDLC)"},
+        "CFRMC: Community Forest Resource Management Committee → formed by Gram Sabha → prepares CFRMP",
+        "State Govt: creates SLMC + DLCs + SDLCs",
+      ]},
+      { heading: "⚖️ Key Judicial Pronouncement", points: [
+        "Orissa Mining Corp v. MoEF (2013) — NIYAMGIRI CASE: SC recognised tribal cultural, religious & spiritual rights on Niyamgiri Hill over Vedanta's bauxite mining claim",
+        {t:true, text:"🚨 TRAP: SC sided with TRIBAL RIGHTS (not Vedanta/mining company)"},
+      ]},
+    ]
+  },
+  {
+    id: "8.7.3", title: "Particularly Vulnerable Tribal Groups (PVTG)",
+    blocks: [
+      { heading: "📋 About PVTGs", points: [
+        "Most marginalised & vulnerable among tribal communities",
+        {t:true, text:"🚨 TRAP: Recognised by Ministry of HOME AFFAIRS (NOT Ministry of Tribal Affairs) = 75 communities based on Dhebar Commission (1960-61)"},
+        "Centrally recognised special category from among Scheduled Tribes",
+        "Reside in 18 states + UT of A&N Islands",
+        {t:true, text:"🚨 TRAP: Highest NUMBER of PVTG communities = ODISHA | But largest PVTG POPULATION = MP (12.28L) — different metrics!"},
+        "Largest populations by state: MP (12.28L) > Maharashtra (6.2L) > Andhra Pradesh (4.9L)",
+        "Total estimated PVTG population: 45.56 lakh (centre habitation survey)",
+      ]},
+      { heading: "🔍 Characteristics for PVTG Identification", points: [
+        "Preservation of pre-agricultural practices",
+        "Hunting and gathering practices",
+        "Decreasing or stagnant population growth",
+        "Relatively low levels of literacy compared to other tribal groups",
+      ]},
+    ]
+  },
+  {
+    id: "8.7.4", title: "TALASH Initiative",
+    blocks: [
+      { heading: "📋 About TALASH", points: [
+        "Full form: Tribal Aptitude, Life Skills and Self-Esteem Hub",
+        "Launched by: NESTS (National Education Society for Tribal Students) under Ministry of Tribal Affairs + UNICEF India",
+        "Focus: All-round development of students in EMRSs",
+        {t:true, text:"🚨 TRAP: EMRS = CENTRAL SECTOR scheme (NOT Centrally Sponsored Scheme) under Ministry of Tribal Affairs"},
+        "EMRS eligibility: Blocks with MORE than 50% ST population | Started 2018-19",
+        "Digital platform offering: Psychometric Assessments (inspired by NCERT's 'Tamanna') | Career Counselling | Life Skills & Self-Esteem Modules | E-Learning for Teachers",
+      ]},
+      { heading: "🎓 Other Education Initiatives for Tribals", points: [
+        "Pre-Matric Scholarships: Classes IX–X only",
+        "Post-Matric Scholarships: Post-secondary/post-matriculation levels",
+        "Both scholarships: Parental income ≤ ₹2.50 lakh per annum",
+        {t:true, text:"🚨 TRAP: Funding = 75:25 (Centre:State) for most states | 90:10 for NE states, Himachal Pradesh, Uttarakhand, J&K | 100% Centre for UTs without legislature"},
+      ]},
+    ]
+  },
+  {
+    id: "8.8", title: "Juvenile Justice System",
+    blocks: [
+      { heading: "⚖️ Legal Basis & Definitions", points: [
+        "Governed by JJ (Care & Protection of Children) Act, 2015 → replaced JJ Act 2000 | Amended by JJ Amendment Act 2021",
+        "Child = person NOT completed 18 years | Juvenile = child below 18",
+        "Child in conflict with law = child below 18 alleged/found to have committed an offence",
+        "Monitoring: National → NCPCR | State → SCPCR",
+      ]},
+      { heading: "🔍 Key Provisions — JJ Act 2015", points: [
+        "JJBs: Every district → adjudicate cases of children in conflict with law",
+        "CWCs: Every district by State Govts → conduct inquiries for children in need of care",
+        {t:true, text:"🚨 TRAP: Preliminary Assessment for Heinous Offences = applicable ONLY for child aged 16–18 YEARS"},
+        "Children's Court decides: to try as adult or not",
+      ]},
+      { heading: "📊 JJ Act 2015 vs JJ Amendment Act 2021", points: [
+        {t:true, text:"🚨 TRAP: Adoption (2015): Final once CIVIL COURT issues order | (2021): District Magistrate (incl. Additional DM) can issue adoption orders"},
+        "Appeals (2015): NO appeal for any CWC order | (2021): Appeal before Divisional Commissioner within 30 days",
+        "Serious offences (2021): Redefined per SC ruling in Shilpa Mittal v State of NCT Delhi",
+        "Designated Court (2015): 7+ years → Children's Court; others → Magistrate of First Class | (2021): ALL offences → Children's Court",
+      ]},
+    ]
+  },
+  {
+    id: "8.8.1", title: "Child Adoption — CARA",
+    blocks: [
+      { heading: "📋 Child Adoption in India", points: [
+        "Nodal Ministry: Ministry of Women & Child Development",
+        "Primary legislation: Hindu Adoption & Maintenance Act, 1956 + JJ Act 2015",
+        {t:true, text:"🚨 TRAP: CARA (Central Adoption Resource Authority) = STATUTORY BODY under Ministry of Women & Child Development (NOT MHA or MoTA)"},
+        "Hague Convention 1993: Ethical, legal & transparent international adoptions; prevents child trafficking | India ratified in 2003",
+        "States/UTs implement via: SARA + Child Welfare Committees + DCPUs (District Child Protection Units)",
+      ]},
+    ]
+  },
+  {
+    id: "8.9", title: "Online Content Regulation",
+    blocks: [
+      { heading: "📋 Background & Legal Framework", points: [
+        "News: MIB banned OTT platforms for streaming obscene content under IT Act 2000 + IT Rules 2021",
+        "SC in Ranjit D. Udeshi v. State of Maharashtra (1965): Obscenity = reasonable restriction on free speech (Article 19)",
+      ]},
+      { heading: "📜 Key Legal Provisions", points: [
+        "IT Act 2000, Sec 67 & 67A: Publication/transmission of obscene content in electronic form",
+        "IT Act 2000, Sec 69A: Central Govt can direct blocking of public access to information",
+        "IT Act 2000, Sec 79: 'Safe harbour' protection to intermediaries from liability for third-party content",
+        {t:true, text:"🚨 TRAP: Safe harbour (Sec 79) is LOST if intermediary fails to remove unlawful content after receiving govt notification"},
+        "IT Rules 2021 (issued by MeitY): Places digital news media & OTT platforms under MIB (not MeitY)",
+        {t:true, text:"🚨 TRAP: Rules issued by MeitY but OTT platforms regulated by MIB — different ministries!"},
+        "BNS 2023, Section 294: Defines & criminalises obscenity including in electronic form",
+        "POCSO Act: Sale & distribution of child pornography illegal",
+        "Indecent Representation of Women (Prohibition) Act, 1986: Prohibits indecent representations of women",
+      ]},
+    ]
+  },
+  {
+    id: "8.10", title: "Global Gender Gap 2025",
+    blocks: [
+      { heading: "📊 Key Findings", points: [
+        "India: Ranked 131st out of 148 countries in 2025 — slipped from 129th in 2024",
+        {t:true, text:"🚨 TRAP: India's RANK fell but SCORE actually IMPROVED to 0.644 (2025) from 0.641 (2024)"},
+        {t:true, text:"🚨 TRAP: Best performer in South Asia = BANGLADESH (NOT India). Nepal, Sri Lanka, Bhutan ALL ranked better than India"},
+        "Global: Iceland leads for 16th consecutive year → Finland, Norway, UK, New Zealand",
+        "Global gender gap > 30% | No economy achieved full parity | 123 years to reach full global parity",
+        "Parity score: 1 = full parity | 0 = complete inequality",
+        "Released by: World Economic Forum (WEF)",
+      ]},
+      { heading: "📊 India's Performance by Dimension (2025)", points: [
+        "Economic Participation & Opportunity: rose by 0.9% to 40.7% | Labour Force Participation Rate = 45.9% (India's HIGHEST ever)",
+        "Educational Attainment: scored 97.1% — positive shifts in female literacy & tertiary education enrolment",
+        "Health & Survival: higher parity despite OVERALL DECLINE in life expectancy for both sexes",
+        {t:true, text:"🚨 TRAP: Political Empowerment DECLINED (–0.6 pts) | Women in Parliament: fell from 14.7% to 13.8% | Women ministers: 6.5% → 5.6%"},
+      ]},
+    ]
+  },
+  {
+    id: "8.11", title: "Global Hunger Index 2025",
+    blocks: [
+      { heading: "📊 Key Findings", points: [
+        "India: 102nd among 123 countries | GHI score = 25.8 → classified as SERIOUS",
+        {t:true, text:"🚨 TRAP: 25.8 = SERIOUS category (20–34.9), NOT Alarming (35–49.9). Know the severity bands!"},
+        "1 in 3 Indian children STUNTED | Undernourishment = 172 million (13.5 million MORE than 2016)",
+        "Released by: Concern Worldwide (Ireland) + Welthungerhilfe (Germany)",
+        {t:true, text:"🚨 TRAP: GHI is published by 2 NGOs (not UN agencies). Concern Worldwide = Ireland; Welthungerhilfe = Germany"},
+        "SDG-2 (Zero Hunger by 2030): OUT OF REACH | 56+ countries not on track",
+      ]},
+      { heading: "⚙️ GHI Score Composition", points: [
+        "Undernourishment → 1/3 weight",
+        "Child stunting → 1/6 weight",
+        "Child wasting → 1/6 weight",
+        "Child mortality → 1/3 weight",
+        {t:true, text:"🚨 TRAP: Severity bands — ≤9.9 Low | 10–19.9 Moderate | 20–34.9 Serious | 35–49.9 Alarming | ≥50 Extremely Alarming"},
+      ]},
+    ]
+  },
+  {
+    id: "8.12", title: "UNICEF Child Nutrition Report 2025",
+    blocks: [
+      { heading: "📊 Key Findings", points: [
+        "Report title: 'Feeding Profit: How Food Environments are Failing Children'",
+        {t:true, text:"🚨 TRAP: FIRST TIME EVER — Obesity (9.4%) in 5–19 age group SURPASSED underweight (9.2%)"},
+        "Obesity in 5–19 group: TRIPLED since 2000 (3% → 9.4%) | Underweight dropped from ~13% → 9.2%",
+        "1 in 20 children under 5 (5%) living with overweight | 1 in 5 aged 5–19 (20%) with overweight",
+        "Low & middle-income countries: steepest rise in overweight",
+        {t:true, text:"🚨 TRAP: Obesity > underweight in ALL regions EXCEPT sub-Saharan Africa and South Asia (only two exceptions)"},
+      ]},
+      { heading: "🏛️ Government Nutrition Initiatives", points: [
+        "POSHAN Abhiyaan (2018): Ministry of WCD | Centrally Sponsored | Children 0–6 yrs, adolescent girls, mothers",
+        "POSHAN = Prime Minister's Overarching Scheme for Holistic Nutrition",
+        "Mission POSHAN 2.0 (2021): Amalgamated Supplementary Nutrition Programme + POSHAN Abhiyaan",
+        {t:true, text:"🚨 TRAP: POSHAN Abhiyaan = 2018; Mission POSHAN 2.0 = 2021 — different years!"},
+        "Funding POSHAN: States/UTs with legislature → 60:40 | NER & Himalayan states → 90:10 | UTs without legislature → 100% Centre",
+        "SOFI 2025: Produced by FAO + IFAD + UNICEF + WFP + WHO | Global hunger = 8.2% in 2024",
+        {t:true, text:"🚨 TRAP: SOFI = 5 UN agencies | GHI = 2 NGOs — don't confuse the two hunger-related reports"},
+      ]},
+    ]
+  },
+  {
+    id: "8.13", title: "Maternity Leave",
+    blocks: [
+      { heading: "⚖️ SC Ruling — Umadevi v. Govt of Tamil Nadu (2025)", points: [
+        "Maternity leave = essential component of woman's REPRODUCTIVE RIGHTS",
+        "Article 21 protection: reproductive choices = part of personal liberty (Suchita Srivastava case)",
+        "Reproductive rights enshrined in UDHR: rights to health, privacy, dignity, equality",
+      ]},
+      { heading: "📜 Maternity Benefit (Amendment) Act, 2017 — Key Changes", points: [
+        "Applicability: Factories, mines, plantations, govt establishments, shops with 10+ employees | Also women under ESI Act 1948",
+        {t:true, text:"🚨 TRAP: Increased to 26 WEEKS only for women with LESS THAN 2 surviving children (NOT all women)"},
+        "Women with 2+ children, commissioning mothers, adopting mothers (child <3 months) → get only 12 WEEKS",
+        {t:true, text:"🚨 TRAP: Of 26 weeks, NOT MORE THAN 8 WEEKS shall be taken BEFORE delivery date"},
+        "Work from home: allowed depending on nature of work for nursing mothers",
+        "Crèche facility: mandatory for establishments with 50 or more employees",
+        {t:true, text:"🚨 TRAP: Section 11A → employer must allow 4 VISITS/DAY to crèche (not 2 or 3)"},
+        "Applicable to all establishments employing 10 or more women",
+      ]},
+    ]
+  },
+  {
+    id: "8.14", title: "ULLAS — Nav Bharat Saaksharta Karyakram",
+    blocks: [
+      { heading: "📋 News & Context", points: [
+        "Tripura = 3rd STATE to achieve Full Functional Literacy (after Mizoram & Goa)",
+        {t:true, text:"🚨 TRAP: Ladakh = 1st ADMINISTRATIVE UNIT (NOT state) to declare full functional literacy in 2024"},
+        "Functional literacy: ability to read, write, comprehend → function effectively in daily life",
+        "Full literacy threshold: above 95% literacy rate (Ministry of Education definition)",
+      ]},
+      { heading: "📋 About ULLAS / NILP", points: [
+        "Type: Centrally Sponsored Scheme aligned with NEP 2020",
+        "Ministry: Ministry of Education",
+        "Duration: FY 2022–23 to 2026–27",
+        "Target: Adults 15 years and above who MISSED formal schooling",
+        "Coverage: 5 crore learners (~1 crore/year)",
+        "Digital Platform: OTLAS (Online Teaching, Learning & Assessment System) by NIC",
+      ]},
+      { heading: "⚙️ Core Components & Implementation", points: [
+        "FLN (Foundational Literacy & Numeracy) | Critical Life Skills (financial & digital literacy) | Basic Education | Vocational Skills | Continuing Education",
+        "Implementation: VOLUNTEER-driven, promoting KARTAVYA BODH (social responsibility)",
+        "Local institutions: Samajik Chetna Kendras using schools, community halls, cultural centres",
+        "Languages: Regional languages via DIKSHA Portal & ULLAS App/Portal",
+        "Assessment: FLNAT conducted TWICE A YEAR or on-demand at local schools",
+      ]},
+      { heading: "📊 Literacy Data (PLFS 2023–24)", points: [
+        "Overall (age 7+): 80.9% | Urban: 88.9% | Rural: 77.5%",
+        "Male: 87.2% | Female: 74.6%",
+        "Top states: Mizoram (95.2%), Lakshadweep (97.3%), Nagaland (95.7%), Kerala (95.3%)",
+        "Bottom states: Bihar (74.3%), MP (75.2%), Rajasthan (75.8%), Jharkhand (76.7%)",
+        "Kerala = India's 1st 100% digitally literate state via 'Digi Keralam' (2023)",
+        {t:true, text:"🚨 TRAP: Digitally Literate Household = at least ONE member (5+ years) can operate computer AND use internet"},
+      ]},
+    ]
+  },
+  {
+    id: "8.15", title: "Swachh Survekshan 2024-25",
+    blocks: [
+      { heading: "📋 About", points: [
+        "Launched: 2016 under Swachh Bharat Mission (Urban)",
+        {t:true, text:"🚨 TRAP: SBM-Urban launched in 2014; Swachh SURVEKSHAN (ranking survey) started in 2016 — different years!"},
+        "Conducted annually by: Ministry of Housing & Urban Affairs (MoHUA)",
+        "2024–25 theme: Reduce, Reuse, Recycle | 9th Annual Edition | World's LARGEST urban cleanliness survey",
+        "Components: Swachh Survekshan data = 80% + Certification (ODF+/ODF++/Water+) = 20%",
+      ]},
+      { heading: "🏆 Awards 2024-25 Highlights", points: [
+        "5-tier classification: Million Plus (>10L) | Big (3–10L) | Medium (50K–3L) | Small (20K–50K) | Very Small (<20K)",
+        {t:true, text:"🚨 TRAP: Super Swachh League = Indore, Surat, Navi Mumbai | Top 3 Swachh Shehar = Ahmedabad, Bhopal, Lucknow — these are DIFFERENT categories"},
+        "New initiatives: Swachh City Partnership (78 top cities mentor 1 poor city each) | Accelerated Dumpsite Remediation (1-year programme)",
+      ]},
+      { heading: "🤝 Swachh Shehar Jodi (SSJ)", points: [
+        "Launched by MoHUA | Under Swachh Bharat Mission-Urban",
+        "72 mentor cities + ~200 mentee cities",
+        "Aim: Knowledge sharing, peer learning, best practices in sanitation & waste management",
+      ]},
+    ]
+  },
+  {
+    id: "8.16", title: "Kashi Declaration 2025",
+    blocks: [
+      { heading: "📋 About", points: [
+        "Adopted at youth spiritual summit by Ministry of Youth Affairs & Sports → drug-free India",
+        "5-year roadmap for De-Addiction Movement",
+        "Treats substance abuse as multi-faceted PUBLIC HEALTH & SOCIETAL challenge",
+        "Approach: Joint National Committee | annual progress reporting | national platform for support services",
+        "Integration: spiritual + cultural + educational + technological efforts",
+      ]},
+      { heading: "📊 Drug Abuse Status in India (National Survey on Substance Use, 2019)", points: [
+        "Alcohol use: 14.6% (age 10–75)",
+        "Next most common: Cannabis and Opioids (e.g. heroin)",
+        {t:true, text:"🚨 TRAP: Survey year = 2019 (not recent data; it's the last available national survey)"},
+      ]},
+      { heading: "🌍 Global & Indian Initiatives", points: [
+        "CND (Commission on Narcotic Drugs): established by ECOSOC in 1946",
+        "UNODC: established 1997 — drug control + crime + terrorism",
+        "UN Convention against Illicit Traffic in NDPS: 1988",
+        "India — Nasha Mukt Bharat Abhiyaan (NMBA) 2020: Ministry of Social Justice & Empowerment",
+        {t:true, text:"🚨 TRAP: NDPS Act 1985 → NCB established in 1986 (one year later). Act year ≠ NCB establishment year!"},
+        "NCB = national nodal agency | HQ: New Delhi | under Ministry of Home Affairs",
+        "NAPDDR (National Action Plan for Drug Demand Reduction): 2018–25",
+      ]},
+    ]
+  },
+  {
+    id: "8.17", title: "Global Tobacco Epidemic 2025",
+    blocks: [
+      { heading: "📊 Key Findings", points: [
+        "WHO's 10th report on Global Tobacco Epidemic 2025",
+        "Maldives = FIRST COUNTRY to impose generational ban on tobacco",
+        "Generational/Lifetime Tobacco Ban: prohibits sale to anyone born AFTER a specified date",
+        "MPOWER (since 2007): 155 countries | 6.1 billion people benefited",
+        "MPOWER = Monitor, Protect, Offer help, Warn about dangers, Enforce bans on advertising, Raise taxes",
+        "India (2023): FIRST country to apply tobacco control regulations to DIGITAL STREAMING CONTENT",
+        {t:true, text:"🚨 TRAP: Tobacco tax = LEAST-ADOPTED MPOWER measure (not the most)"},
+      ]},
+      { heading: "🌱 About Tobacco Production", points: [
+        "Species: N. tabacum & N. rustica | Nightshade family | Indigenous to South America",
+        {t:true, text:"🚨 TRAP: India = 2nd largest PRODUCER (after China) AND 2nd largest EXPORTER of unmanufactured tobacco (after Brazil) — two different benchmarks!"},
+        "Major states: Gujarat, AP, UP, Karnataka, WB, Telangana, Bihar",
+        "Gujarat: 45% production (highest productivity) → followed by AP",
+      ]},
+      { heading: "🏛️ Steps to Tackle Tobacco Epidemic", points: [
+        "WHO FCTC: Adopted 2003 | 180+ countries ratified | India = Party in 2005",
+        {t:true, text:"🚨 TRAP: FCTC adopted = 2003 | India joined = 2005 | MPOWER started = 2007 — three different years!"},
+        "3 by 35 Initiative (WHO): Increase prices of tobacco, alcohol, sugary drinks by ≥50% by 2035",
+        "India: COTPA 2003 | National Tobacco Control Programme (NTCP) | Prohibition of Electronic Cigarettes Act, 2019",
+      ]},
+    ]
+  },
+  {
+    id: "8.18", title: "Other Important News",
+    blocks: [
+      { heading: "🤖 8.18.1 — AI Governance", points: [
+        "UNGA: Two new UN mechanisms for AI governance",
+        "Independent International Scientific Panel on AI: evidence-based scientific assessments",
+        "Global Dialogue on AI Governance: platform for international cooperation & best practices",
+        "Pact for the Future: Summit of the Future, Sep 2024 | Global Digital Compact = ANNEXED to Pact for Future",
+        {t:true, text:"🚨 TRAP: Global Digital Compact is ANNEXED to Pact for Future (not a standalone document)"},
+        "AI for Good Global Summit: organized by ITU since 2017",
+        "Albania: World's FIRST AI minister — Diella (AI-generated bot for public tenders)",
+      ]},
+      { heading: "🏛️ 8.18.2 — Visakhapatnam Declaration", points: [
+        "Adopted at 28th National Conference on e-Governance",
+        "Whole-of-government approach | Digital competencies | Agile & data-driven frameworks",
+        "Tech: AI, ML, Blockchain, GIS, IoT, Data Analytics | Examples: BHASHINI, Digi Yatra, NADRES V2",
+        "Successful models: SAMPADA 2.0 (MP) | eKhata (Bengaluru) | Rohini Gram Panchayat (Maharashtra) | DAMS by NHAI",
+      ]},
+      { heading: "📚 8.18.3 — Global Education Monitoring Report 2024", points: [
+        "Mandated by UNESCO's Education 2030 Incheon Declaration → monitors SDG 4",
+        "Schools closed in 75%+ of extreme weather events over 20 years → impacted 5 million+ people",
+        "India: rainfall shocks in first 15 years → negative effect on vocabulary at age 5, math & non-cognitive skills at age 15",
+        "SDG 4 addressed in only 2 of 72 transnational climate initiatives",
+      ]},
+      { heading: "📊 8.18.4 — PGI 2.0", points: [
+        "Launched 2017 | revamped as PGI 2.0 in 2021 | Released by Ministry of Education",
+        "Structure: 1000 points | 73 indicators | 2 categories (Outcome + Governance & Management) | 6 domains",
+        {t:true, text:"🚨 TRAP: NO state/UT achieved top 4 grades (Daksh, Utkarsh, Atti-Uttam, Uttam) in 2023-24"},
+        "Top performer: CHANDIGARH (Grade Prachesta-1) | Lowest: MEGHALAYA (Grade Akanshi-3)",
+        "24 states/UTs improved | 12 declined (Bihar, A&N Islands, Chhattisgarh, Jharkhand, Karnataka etc.)",
+      ]},
+      { heading: "🏫 8.18.5 — UDISE+ 2024-25", points: [
+        "Teachers: crossed 1 CRORE for FIRST TIME (6% rise from 2022-23)",
+        "PTR: Foundational (10), Preparatory (13), Middle (17), Secondary (21) — all surpassed NEP's 1:30 recommendation",
+        "Drop-out: Preparatory (2.3%), Middle (3.5%), Secondary (8.2%)",
+        "GER: Middle (90.3%), Secondary (68.5%)",
+        "Computer access: 57.2% → 64.7% | Internet: 53.9% → 63.5% | Female teachers: 53.3% → 54.2%",
+      ]},
+      { heading: "🎓 8.18.6 — MERITE Scheme", points: [
+        "Full form: Multidisciplinary Education & Research Improvement in Technical Education",
+        "Type: Central Sector Scheme | Ministry: Education | Aligned with NEP 2020",
+        {t:true, text:"🚨 TRAP: Total budget = ₹4200 crore | World Bank loan = ₹2100 crore (exactly half)"},
+        "Duration: 2025–26 to 2029–30",
+        "Beneficiaries: 275 institutions = 175 engineering + 100 polytechnics",
+      ]},
+      { heading: "🏙️ 8.18.7 — GNAFCC | 💉 8.18.8 — UIP | 🐕 8.18.9 — Stray Dogs", points: [
+        "GNAFCC: WHO's Global Network of Age-Friendly Cities | Established 2010 | 1300 members, 51 countries | Kozhikode = recent Indian member",
+        {t:true, text:"🚨 TRAP (UIP): UIP covers 12 diseases | WHO/UNICEF dataset covers 14 diseases — read question carefully!"},
+        "UIP initially launched 1978 as EPI → rebranded UIP in 1985 | India: 43% reduction in zero-dose children in 2024",
+        "Achievements: Polio-Free India (2014) | Neonatal tetanus elimination (2015)",
+        "Intensified Mission Indradhanush 5.0: focus on Measles & Rubella | U-WIN Portal",
+        "Stray Dogs: SC: released to ORIGINAL AREAS after deworming & vaccination (not confined to shelters)",
+        "Art 243W: municipalities to control stray dogs | Art 51A(g): compassion for living creatures (Fundamental Duty)",
+        "Animal Birth Control Rules 2023: under Prevention of Cruelty to Animals Act, 1960",
+      ]},
+    ]
+  },
+];
+
+const mcqs = [
+  {n:1,s:"8.1",q:"Census 2027 will be conducted in how many phases?",o:["1","2","3","4"],a:1,e:"Two phases: (i) Houselisting & Housing Census (Apr–Sep 2026) and (ii) Population Enumeration (Feb 2027).",t:"Common trap — it's exactly 2 phases, not 1 or 3."},
+  {n:2,s:"8.1",q:"Caste data will be captured during which phase of Census 2027?",o:["Houselisting & Housing Census","Population Enumeration","Both phases","Neither phase"],a:1,e:"Caste data is captured during the Population Enumeration (PE) phase ONLY.",t:"TRAP: Many assume houselisting phase — it's strictly the PE phase."},
+  {n:3,s:"8.1",q:"Under which Ministry does the Registrar General's Office (which conducts the Census) operate?",o:["Ministry of Statistics & PI","Ministry of Finance","Ministry of Home Affairs","Ministry of Law & Justice"],a:2,e:"Registrar General's Office operates under Ministry of Home Affairs (MHA).",t:"TRAP: Many think it's Ministry of Statistics — it's MHA."},
+  {n:4,s:"8.1",q:"Census 2027 is governed by which Act?",o:["Census Act, 1950","Census Act, 1948","Registration Act, 1908","Citizenship Act, 1955"],a:1,e:"The Census is governed by the Census Act, 1948.",t:"Trap: The year 1948 not 1950 — often confused."},
+  {n:5,s:"8.1",q:"What is the full form of CaaS in the context of Census 2027?",o:["Census and Administration Service","Census-as-a-Service","Central Administration System","Centralised Aadhaar Service"],a:1,e:"CaaS = Census-as-a-Service — delivers clean, machine-readable, actionable data to ministries.",t:"TRAP: CMMS = real-time monitoring; CaaS = data delivery to ministries — different functions."},
+  {n:6,s:"8.2",q:"Aadhaar is issued by which authority?",o:["Ministry of Home Affairs","UIDAI","Ministry of Finance","Election Commission"],a:1,e:"Aadhaar is issued by UIDAI (Unique Identification Authority of India).",t:"Simple but foundational — UIDAI, not any ministry directly."},
+  {n:7,s:"8.2",q:"Which of the following is TRUE about Aadhaar?",o:["It is proof of citizenship","It captures religion and caste data","It is NOT a proof of citizenship or domicile","It is mandatory for opening bank accounts"],a:2,e:"Aadhaar = proof of address & identity for residents ONLY. NOT proof of citizenship or domicile.",t:"TRAP: SC said Aadhaar cannot be forced for bank accounts (Puttaswamy case)."},
+  {n:8,s:"8.2",q:"In the Puttaswamy judgment (2018), what is the maximum storage period for Aadhaar metadata?",o:["3 months","6 months","1 year","2 years"],a:1,e:"Aadhaar metadata cannot be stored for more than SIX months.",t:"Trap: 3 months vs 6 months — it's 6 months."},
+  {n:9,s:"8.2",q:"UIDAI was established as a statutory body under which Act?",o:["Aadhaar Act, 2000","Aadhaar Act, 2016","IT Act, 2000","Citizenship Act, 1955"],a:1,e:"UIDAI became a statutory body in 2016 under Aadhaar Act, 2016, under MeitY.",t:"Before 2016, UIDAI was an attached office of Planning Commission from 2009 — not statutory."},
+  {n:10,s:"8.2",q:"Aadhaar can be made mandatory for benefits/subsidies funded from which source?",o:["Only Consolidated Fund of India","Consolidated Fund of India or Consolidated Fund of State","Any government fund","Only Union Government funds"],a:1,e:"Aadhaar Act 2016: mandatory for benefits from Consolidated Fund of India OR Consolidated Fund of State.",t:"TRAP: Both CFindia and CFState are mentioned — not just Union Government funds."},
+  {n:11,s:"8.3",q:"OCI status was introduced through an amendment to which Act in which year?",o:["Foreigners Act, 1946 in 2005","Citizenship Act, 1955 in 2005","Citizenship Act, 1955 in 2015","Passport Entry Act, 1920 in 2005"],a:1,e:"OCI was introduced in 2005 through an amendment to the Citizenship Act, 1955.",t:"TRAP: PIO merged into OCI in 2015 — different from OCI introduction year (2005)."},
+  {n:12,s:"8.3",q:"Which statement about OCI is CORRECT?",o:["OCI confers dual citizenship","OCI holders can vote in India","OCI holders can be a member of the Rajya Sabha","OCI is NOT dual citizenship"],a:3,e:"OCI is explicitly NOT 'dual citizenship' — this is stated clearly in Indian law.",t:"TRAP: Classic confusion — OCI sounds like dual citizenship but it's legally NOT."},
+  {n:13,s:"8.3",q:"OCI registration can be revoked under Section 7D if an individual is sentenced to at least how many years?",o:["1 year","2 years","3 years","5 years"],a:1,e:"OCI revoked if sentenced to AT LEAST 2 years. OR if charge sheet filed for 7+ year offence.",t:"TRAP: Two different thresholds — sentence (2 yrs) vs charge sheet (7 yrs)."},
+  {n:14,s:"8.3",q:"An OCI cardholder is eligible for which constitutional post?",o:["President of India","Vice-President of India","Governor of a State","None of the above — ineligible for all three"],a:3,e:"OCI holders are ineligible for President (Art 58), VP (Art 66), SC Judge (Art 124), HC Judge (Art 217), Governor, and any legislative membership.",t:"TRAP: All major constitutional posts are excluded. None of the above."},
+  {n:15,s:"8.3",q:"Which country's nationals are categorically EXCLUDED from OCI eligibility?",o:["China and Pakistan","Pakistan only","Pakistan and Bangladesh","Any country hostile to India"],a:2,e:"OCI is NOT available to nationals of Pakistan OR Bangladesh — both are absolute exclusions.",t:"TRAP: Bangladesh is also excluded. Most remember only Pakistan."},
+  {n:16,s:"8.4",q:"The Immigration & Foreigners Act, 2025 consolidates how many older statutes?",o:["2","3","4","5"],a:2,e:"Replaces FOUR: Passport (Entry into India) Act 1920 + Registration of Foreigners Act 1939 + Foreigners Act 1946 + Immigration (Carriers' Liability) Act 2000.",t:"TRAP: Exactly 4 statutes — know all four by name."},
+  {n:17,s:"8.4",q:"Entry without valid travel documents under Immigration & Foreigners Act 2025 is punishable with:",o:["2 years + ₹2 lakh","5 years + ₹5 lakh","3 years + ₹3 lakh","7 years + ₹7 lakh"],a:1,e:"Up to 5 years imprisonment + ₹5 lakh fine, or both.",t:"Numerical trap — 5 years + ₹5 lakh. Remember the symmetry."},
+  {n:18,s:"8.4",q:"Police officers of what minimum rank can arrest without warrant under Immigration & Foreigners Act 2025?",o:["Inspector","Sub-Inspector","Head Constable","Constable"],a:2,e:"Police officers of HEAD CONSTABLE rank or above may arrest without warrant.",t:"TRAP: Head Constable (not Inspector or Sub-Inspector) is the minimum rank."},
+  {n:19,s:"8.5",q:"Which type of land registration system does India follow?",o:["Title Registration (Torrens) System","Deeds Registration System","Both depending on state","Presumptive Title System"],a:1,e:"India follows the DEEDS registration system — registration records transaction but does NOT guarantee title.",t:"TRAP: Torrens = conclusive proof of title; Deeds = does NOT prove title. India follows Deeds."},
+  {n:20,s:"8.5",q:"Registration of deeds falls under which list in the Seventh Schedule?",o:["Union List","State List","Concurrent List","Residuary powers"],a:2,e:"Registration of deeds = CONCURRENT list | Land itself = STATE list.",t:"TRAP: Different answers for land (State) vs registration of deeds (Concurrent)."},
+  {n:21,s:"8.5",q:"ULPIN (Bhu-Aadhar) is a how many digit ID?",o:["10-digit","12-digit","14-digit","16-digit"],a:2,e:"ULPIN = 14-digit alpha-numeric unique ID per land parcel based on geo-coordinates.",t:"TRAP: Aadhaar = 12 digits; ULPIN = 14 digits. Common confusion."},
+  {n:22,s:"8.5",q:"What does DILRMP aim to replace?",o:["Manual revenue records with automated ones","Manual presumptive land-title system with digital conclusive land titling","Benami land records with transparent ones","Traditional survey methods with satellite-based ones"],a:1,e:"DILRMP = Digital India Land Records Modernisation Programme — replaces manual presumptive with digital conclusive land titling.",t:"Know the full form: 'Modernisation Programme' not 'Management Programme'."},
+  {n:23,s:"8.6",q:"SVAMITVA scheme was launched in which year?",o:["2017","2018","2019","2020"],a:3,e:"SVAMITVA launched in 2020. It completed 5 years in 2025.",t:"TRAP: It completed 5 years in 2025 so was launched in 2020 — not 2019."},
+  {n:24,s:"8.6",q:"Which are the key technology partners for SVAMITVA?",o:["Survey of India + ISRO","Survey of India + NICSI","NRSC + NICSI","Survey of India + NIC"],a:1,e:"Key technology partners: Survey of India + National Informatics Centre Services Inc (NICSI).",t:"TRAP: NICSI (not NIC directly, not ISRO, not NRSC)."},
+  {n:25,s:"8.6",q:"CORS Network in SVAMITVA stands for:",o:["Central Operations Reference System","Continuously Operating Reference Stations","Comprehensive Online Resource Station","Centralised Operations for Rural Surveys"],a:1,e:"CORS = Continuously Operating Reference Stations Network — for precise geo-referencing and land demarcation.",t:"'Continuously Operating' — not 'Central' or 'Centralised'."},
+  {n:26,s:"8.7",q:"The Sixth Schedule applies to tribal areas of which states?",o:["AP, Telangana, Odisha, MP","Assam, Meghalaya, Tripura, Mizoram","Jharkhand, Chhattisgarh, Odisha, MP","All NE states"],a:1,e:"Sixth Schedule applies to Assam, Meghalaya, Tripura, and Mizoram — only these 4 states.",t:"TRAP: Fifth Schedule is for 10 states; Sixth is for ONLY these 4 specific states."},
+  {n:27,s:"8.7",q:"The Sixth Schedule was enacted based on recommendations of which committee?",o:["Dhebar Commission","Bardoloi Committee","Punchhi Commission","Sarkaria Commission"],a:1,e:"Sixth Schedule enacted under Article 244(2) based on BARDOLOI COMMITTEE recommendations.",t:"TRAP: Dhebar Commission (1960-61) is for PVTGs. Bardoloi = Sixth Schedule."},
+  {n:28,s:"8.7",q:"Currently how many Autonomous District Councils (ADCs) exist under the Sixth Schedule?",o:["8","9","10","12"],a:2,e:"Presently 10 ADCs in Assam, Meghalaya, Tripura, and Mizoram.",t:"Common distractors: 8 or 12. Correct answer is 10."},
+  {n:29,s:"8.7",q:"What did the Supreme Court declare in Samatha v. State of Andhra Pradesh (1997)?",o:["Mining rights of private companies in tribal areas are valid","Transfer of tribal land to private parties for MINING is null and void","Tribal communities can sell forest land freely","Mining royalties must go to Gram Sabha"],a:1,e:"SC declared transfer of tribal land to private parties for MINING null and void under Fifth Schedule.",t:"TRAP: Fifth Schedule (not Sixth); and specifically MINING (not all private transfers)."},
+  {n:30,s:"8.7",q:"PESA Act 1996 is NOT applicable to which schedule area?",o:["Fifth Schedule areas","Sixth Schedule areas","Both Fifth and Sixth Schedule areas","Neither"],a:1,e:"PESA Act 1996 (empowering Gram Sabhas) is applicable to Fifth Schedule areas but NOT to Sixth Schedule areas.",t:"TRAP: PESA = Fifth Schedule areas only; Sixth Schedule areas have ADCs/ARCs instead."},
+  {n:31,s:"8.7",q:"Article 342(2) gives Parliament the power to:",o:["Specify which tribes are STs","Include or exclude tribes from the STs list","Create new Scheduled Areas","Appoint Tribes Advisory Council members"],a:1,e:"Art 342(2): Parliament can INCLUDE or EXCLUDE tribes from the STs list. Art 342(1) = President specifies STs.",t:"TRAP: Art 342(1) = President specifies; Art 342(2) = Parliament can include/exclude."},
+  {n:32,s:"8.7.3",q:"PVTGs are officially recognised by which Ministry?",o:["Ministry of Tribal Affairs","Ministry of Home Affairs","Ministry of Rural Development","Ministry of Social Justice"],a:1,e:"Ministry of HOME AFFAIRS recognised 75 tribal communities as PVTGs based on Dhebar Commission (1960-61).",t:"Major trap: expected to be Tribal Affairs but it's Home Affairs Ministry!"},
+  {n:33,s:"8.7.3",q:"Which state has the HIGHEST NUMBER of PVTG communities?",o:["Madhya Pradesh","Andhra Pradesh","Jharkhand","Odisha"],a:3,e:"Odisha has highest NUMBER of PVTG communities. But MP has the largest PVTG POPULATION (12.28L).",t:"TRAP: Odisha = highest number of communities; MP = highest population. Different metrics!"},
+  {n:34,s:"8.7.3",q:"PVTGs reside in 18 states and which UT?",o:["Lakshadweep","Jammu & Kashmir","Andaman & Nicobar Islands","Puducherry"],a:2,e:"PVTGs reside in 18 states and the UT of Andaman & Nicobar Islands.",t:"A&N Islands is the only UT with PVTGs."},
+  {n:35,s:"8.7.4",q:"TALASH initiative was launched by NESTS in partnership with:",o:["UNDP India","WHO India","UNICEF India","UNESCO India"],a:2,e:"TALASH launched by NESTS under Ministry of Tribal Affairs in partnership with UNICEF India.",t:"UNICEF (not WHO, UNDP, or UNESCO)."},
+  {n:36,s:"8.7.4",q:"EMRS (Eklavya Model Residential Schools) is a:",o:["Centrally Sponsored Scheme under Ministry of Education","Central Sector Scheme under Ministry of Tribal Affairs","Centrally Sponsored Scheme under Ministry of Tribal Affairs","State scheme under respective tribal welfare departments"],a:1,e:"EMRS = CENTRAL SECTOR Scheme under Ministry of Tribal Affairs — for tribal children in blocks with 50%+ ST population.",t:"TRAP: Central Sector (not Centrally Sponsored); Ministry of Tribal Affairs (not Education)."},
+  {n:37,s:"8.8",q:"Under JJ Act 2015, which body adjudicates cases of children in conflict with law?",o:["Children's Court","Child Welfare Committee","Juvenile Justice Board","District Magistrate"],a:2,e:"JJBs (Juvenile Justice Boards) are established in every district to adjudicate cases of children in conflict with law.",t:"CWC handles children in NEED of care. JJB handles children in CONFLICT with law — distinct bodies."},
+  {n:38,s:"8.8",q:"The Preliminary Assessment for Heinous Offences under JJ Act applies to children of which age?",o:["14–16 years","16–18 years","15–18 years","All children below 18"],a:1,e:"Preliminary assessment for heinous offences = ONLY applicable when child is aged 16–18 years.",t:"TRAP: It's 16-18 years only — not all under 18, not 14-16."},
+  {n:39,s:"8.8",q:"Under JJ Amendment Act 2021, who can now issue adoption orders?",o:["Only Civil Court","District Magistrate (including Additional DM)","Child Welfare Committee","Sessions Court"],a:1,e:"2021 amendment: DM (including Additional DM) can issue adoption orders — previously only civil courts.",t:"TRAP: JJ Act 2015 = civil court only; JJ Amendment 2021 = DM. Key change!"},
+  {n:40,s:"8.8",q:"Under JJ Amendment Act 2021, an aggrieved person can appeal against DM's adoption order before the Divisional Commissioner within:",o:["15 days","30 days","45 days","60 days"],a:1,e:"Any person aggrieved by DM's adoption order may appeal before the Divisional Commissioner within 30 days.",t:"30 days — a specific numerical fact."},
+  {n:41,s:"8.8.1",q:"CARA (Central Adoption Resource Authority) is under which Ministry?",o:["Ministry of Home Affairs","Ministry of Women & Child Development","Ministry of Law & Justice","Ministry of Health & Family Welfare"],a:1,e:"CARA is a statutory body under Ministry of Women and Child Development, established under the JJ Act.",t:"TRAP: People associate adoption with MHA or Law Ministry — it's Women & Child Development."},
+  {n:42,s:"8.8.1",q:"India ratified the Hague Convention on Intercountry Adoption (1993) in which year?",o:["1995","1999","2003","2005"],a:2,e:"India ratified the Hague Convention on intercountry adoption in 2003. Convention was adopted in 1993.",t:"TRAP: Convention = 1993; India ratified = 2003. A 10-year gap!"},
+  {n:43,s:"8.9",q:"Section 79 of IT Act 2000 provides intermediaries (including OTT platforms):",o:["Power to block content","Safe harbour protection from third-party content liability","Right to collect user data","Exemption from all government regulations"],a:1,e:"Section 79 = 'safe harbour' protection from liability for third-party content. Lost if intermediary fails to remove unlawful content after govt notification.",t:"TRAP: Safe harbour is CONDITIONAL — can be lost. Not unconditional immunity."},
+  {n:44,s:"8.9",q:"IT Rules 2021 were issued by MeitY but place OTT platform regulation under which Ministry?",o:["MHA","MeitY itself","MIB (Ministry of Information & Broadcasting)","Ministry of Law & Justice"],a:2,e:"IT Rules 2021 issued by MeitY but place digital news media & OTT platforms under MIB.",t:"TRAP: Issued by MeitY ≠ regulated by MeitY for OTT content. OTT = MIB."},
+  {n:45,s:"8.9",q:"In Ranjit D. Udeshi v. State of Maharashtra (1965), obscenity was defined as a restriction on which fundamental right?",o:["Right to Life (Art 21)","Right to Equality (Art 14)","Right to Freedom of Speech (Art 19)","Right against Exploitation (Art 23)"],a:2,e:"SC defined obscenity as a reasonable restriction to free speech under Article 19.",t:"Classic case — obscenity = restriction on Art 19 (speech & expression), not Art 21."},
+  {n:46,s:"8.10",q:"India's rank in Global Gender Gap Report 2025 is:",o:["127th out of 146","129th out of 146","131st out of 148","135th out of 148"],a:2,e:"India ranked 131st out of 148 countries in 2025. Slipped from 129th in 2024.",t:"TRAP: Total countries = 148 (not 146); rank = 131 (not 129 which was 2024 rank)."},
+  {n:47,s:"8.10",q:"Which South Asian country is the BEST performer in GGI 2025?",o:["India","Sri Lanka","Nepal","Bangladesh"],a:3,e:"Bangladesh is the best performer in South Asia. Nepal, Sri Lanka, Bhutan also rank better than India.",t:"TRAP: Bangladesh (not India or Sri Lanka) is best in South Asia."},
+  {n:48,s:"8.10",q:"Iceland has topped the Global Gender Gap Index for how many consecutive years (as of 2025)?",o:["10 years","12 years","14 years","16 years"],a:3,e:"Iceland leads for the 16th consecutive year as of 2025.",t:"Specific number trap — 16 years."},
+  {n:49,s:"8.10",q:"India's Labour Force Participation Rate (LFPR) as per GGI 2025 was:",o:["38.2%","41.5%","45.9%","49.3%"],a:2,e:"India's LFPR remained unchanged at 45.9% — described as India's highest so far.",t:"TRAP: LFPR = 45.9%; Economic participation = 40.7%. Two different metrics!"},
+  {n:50,s:"8.10",q:"India's score in GGI 2025 compared to 2024:",o:["Improved from 0.641 to 0.644","Declined from 0.644 to 0.641","Remained unchanged at 0.641","Improved from 0.621 to 0.641"],a:0,e:"Score IMPROVED to 0.644 (2025) from 0.641 (2024) even though rank fell from 129 to 131.",t:"TRAP: Rank fell but score improved — opposite directional trend!"},
+  {n:51,s:"8.11",q:"India's rank in Global Hunger Index 2025 is:",o:["94th out of 120","102nd out of 123","107th out of 125","111th out of 130"],a:1,e:"India ranked 102nd among 123 countries assessed, GHI score 25.8 = 'Serious'.",t:"Total countries = 123; rank = 102."},
+  {n:52,s:"8.11",q:"A GHI score of 25.8 falls under which severity category?",o:["Moderate (10–19.9)","Serious (20–34.9)","Alarming (35–49.9)","Extremely Alarming (≥50)"],a:1,e:"20–34.9 = 'Serious'. India's 25.8 falls here.",t:"TRAP: Many say 'Alarming' — it's 'Serious'. Know all five bands."},
+  {n:53,s:"8.11",q:"Who publishes the Global Hunger Index?",o:["FAO and IFAD","Concern Worldwide and Welthungerhilfe","WHO and UNICEF","World Bank and FAO"],a:1,e:"GHI published by Concern Worldwide (Ireland) and Welthungerhilfe (Germany) — two NGOs.",t:"TRAP: GHI = 2 NGOs; SOFI = 5 UN agencies. Don't confuse the two hunger reports."},
+  {n:54,s:"8.11",q:"In GHI score composition, which indicators have weight of 1/3 each?",o:["Child stunting and Child wasting","Undernourishment and Child stunting","Undernourishment and Child mortality","Child wasting and Child mortality"],a:2,e:"Undernourishment = 1/3 and Child mortality = 1/3. Stunting and Wasting = 1/6 each.",t:"TRAP: Stunting (1/6) ≠ Mortality (1/3). Know the unequal weights."},
+  {n:55,s:"8.12",q:"The UNICEF Child Nutrition Report 2025 is titled:",o:["Children at Risk: Global Nutrition Crisis","Feeding Profit: How Food Environments are Failing Children","Hunger & Obesity: A Double Burden","Child Food Security in a Changing World"],a:1,e:"Report title: 'Feeding Profit: How Food Environments are Failing Children'.",t:"Know the exact title — 'Feeding Profit' is specific."},
+  {n:56,s:"8.12",q:"For the first time globally, obesity rate among 5–19 year olds surpassed underweight rate. Obesity rate is:",o:["7.2%","8.5%","9.4%","11.2%"],a:2,e:"Obesity (9.4%) surpassed underweight (9.2%) in 5–19 age group for the first time.",t:"Numbers trap: obesity = 9.4%, underweight = 9.2% — very close values, easy to mix up."},
+  {n:57,s:"8.12",q:"Obesity rates exceed underweight in every region EXCEPT:",o:["Sub-Saharan Africa and South Asia","East Asia and Pacific","Latin America","Middle East and North Africa"],a:0,e:"Only exceptions = sub-Saharan Africa and South Asia.",t:"TRAP: Only two exceptions. In all other regions obesity already exceeds underweight."},
+  {n:58,s:"8.12",q:"SOFI 2025 Report is jointly produced by:",o:["FAO alone","UNICEF and WHO","FAO + IFAD + UNICEF + WFP + WHO","World Bank and FAO"],a:2,e:"SOFI = State of Food Security and Nutrition in the World — produced by FAO + IFAD + UNICEF + WFP + WHO (5 UN agencies).",t:"TRAP: GHI = 2 NGOs; SOFI = 5 UN agencies. Know the difference."},
+  {n:59,s:"8.13",q:"Under Maternity Benefit (Amendment) Act 2017, 26 weeks leave is for women with how many surviving children?",o:["Less than 1","Less than 2 surviving children","Less than 3 surviving children","All women"],a:1,e:"26 weeks = for women with LESS THAN 2 surviving children. Women with 2+ = only 12 weeks.",t:"TRAP: 26 weeks is conditional — less than 2 children. 12 weeks for others."},
+  {n:60,s:"8.13",q:"Of 26 weeks maternity leave, how many weeks can be taken BEFORE delivery?",o:["Not more than 6 weeks","Not more than 8 weeks","Not more than 10 weeks","Not more than 12 weeks"],a:1,e:"Out of 26 weeks, NOT MORE THAN 8 WEEKS shall precede expected date of delivery.",t:"8 weeks before delivery — not 6 or 12."},
+  {n:61,s:"8.13",q:"Section 11A of Maternity Benefit Act requires employer to allow how many daily crèche visits?",o:["2 visits","3 visits","4 visits","6 visits"],a:2,e:"Section 11A: employer must allow 4 visits a day to crèche by the woman employee.",t:"4 visits per day — commonly guessed as 2 or 3."},
+  {n:62,s:"8.13",q:"Crèche facility is mandatory for establishments with how many employees?",o:["10 or more","20 or more","50 or more","100 or more"],a:2,e:"Any establishment with 50 or more employees shall have crèche facility.",t:"TRAP: 50+ for crèche; 10+ women for maternity benefit applicability. Different thresholds."},
+  {n:63,s:"8.14",q:"Who became the FIRST administrative unit to declare full functional literacy under ULLAS?",o:["Mizoram","Goa","Ladakh","Tripura"],a:2,e:"Ladakh = first ADMINISTRATIVE UNIT (not state) to declare full functional literacy in 2024.",t:"TRAP: Ladakh is first 'unit'; first states were Mizoram & Goa; Tripura = third state."},
+  {n:64,s:"8.14",q:"ULLAS targets how many learners in total?",o:["2 crore","3 crore","5 crore","10 crore"],a:2,e:"ULLAS targets 5 crore learners (~1 crore per year) over FY 2022–23 to 2026–27.",t:"5 crore total; 1 crore per year. Don't confuse total with annual."},
+  {n:65,s:"8.14",q:"What is India's overall literacy rate (age 7+) as per PLFS 2023-24?",o:["75.4%","78.2%","80.9%","83.7%"],a:2,e:"India's overall literacy rate = 80.9% (age 7+) per PLFS 2023–24.",t:"Urban = 88.9%, Rural = 77.5%, Male = 87.2%, Female = 74.6% — overall is 80.9%."},
+  {n:66,s:"8.14",q:"Kerala became India's first 100% digitally literate state through which programme?",o:["Akshaya project","Digital India Mission","Digi Keralam (2023)","BharatNet"],a:2,e:"Digi Keralam (launched 2023) made Kerala 100% digitally literate. Akshaya made Malappuram first e-literate district.",t:"Akshaya = Malappuram (district); Digi Keralam (2023) = full state. Different programmes."},
+  {n:67,s:"8.14",q:"FLNAT under ULLAS is conducted:",o:["Once a year","Twice a year or on-demand","Only at programme completion","Quarterly"],a:1,e:"FLNAT = Foundational Literacy and Numeracy Assessment Test — conducted TWICE A YEAR or on-demand at local schools.",t:"Twice a year OR on-demand — both conditions apply."},
+  {n:68,s:"8.15",q:"Swachh Survekshan was first launched in which year?",o:["2014","2015","2016","2017"],a:2,e:"Swachh Survekshan launched in 2016 under Swachh Bharat Mission (Urban).",t:"TRAP: SBM-Urban started in 2014; Survekshan started in 2016 — different years."},
+  {n:69,s:"8.15",q:"Swachh Survekshan 2024-25 is which edition of the survey?",o:["7th","8th","9th","10th"],a:2,e:"Swachh Survekshan 2024-25 = 9th annual edition of world's largest urban cleanliness survey.",t:"Started 2016 → 2024-25 = 9th edition, not 10th."},
+  {n:70,s:"8.15",q:"Which cities entered the new Super Swachh League in Swachh Survekshan 2024-25?",o:["Surat, Bhopal, Indore","Indore, Surat, Navi Mumbai","Ahmedabad, Pune, Mumbai","Lucknow, Surat, Indore"],a:1,e:"Indore, Surat, and Navi Mumbai entered the Super Swachh League.",t:"TRAP: Top 3 Swachh Shehar = Ahmedabad, Bhopal, Lucknow. Super Swachh League = Indore, Surat, Navi Mumbai. Different lists!"},
+  {n:71,s:"8.16",q:"The Kashi Declaration sets a roadmap for how many years?",o:["3 years","4 years","5 years","10 years"],a:2,e:"Kashi Declaration sets a 5-year roadmap for De-Addiction Movement.",t:"5-year roadmap — not 3 or 10 years."},
+  {n:72,s:"8.16",q:"NCB (Narcotics Control Bureau) was established in which year under the NDPS Act?",o:["1984","1985","1986","1988"],a:2,e:"NDPS Act = 1985; NCB established = 1986 (one year later). HQ: New Delhi; under MHA.",t:"TRAP: Act year (1985) ≠ NCB establishment year (1986)."},
+  {n:73,s:"8.16",q:"Nasha Mukt Bharat Abhiyaan (NMBA) was launched in which year by which Ministry?",o:["2018 by MHA","2019 by MoSJE","2020 by MoSJE","2021 by Ministry of Health"],a:2,e:"NMBA launched in 2020 by Ministry of Social Justice and Empowerment (MoSJE).",t:"2020 by MoSJE — not MHA or Health Ministry."},
+  {n:74,s:"8.17",q:"Which country was the FIRST to impose a generational ban on tobacco?",o:["New Zealand","United Kingdom","Maldives","Australia"],a:2,e:"Maldives = first country to impose generational ban on tobacco per WHO Global Tobacco Epidemic 2025.",t:"UK considered similar legislation; New Zealand reversed it; Maldives was FIRST to actually impose."},
+  {n:75,s:"8.17",q:"India is the world's 2nd largest EXPORTER of unmanufactured tobacco after which country?",o:["China","USA","Brazil","Zimbabwe"],a:2,e:"India = 2nd largest EXPORTER of unmanufactured tobacco after Brazil. And 2nd largest PRODUCER after China.",t:"TRAP: Two different benchmarks — producer after China; exporter after Brazil."},
+  {n:76,s:"8.17",q:"India became a Party to WHO Framework Convention on Tobacco Control (FCTC) in:",o:["2003","2004","2005","2007"],a:2,e:"India became Party to WHO FCTC in 2005. Convention adopted in 2003. MPOWER measures started 2007.",t:"Three key years: FCTC adopted (2003) → India joined (2005) → MPOWER started (2007)."},
+  {n:77,s:"8.17",q:"Which MPOWER measure is the LEAST adopted globally?",o:["Monitor tobacco use","Protect people from tobacco smoke","Offer help to quit","Raise taxes on tobacco"],a:3,e:"Tobacco tax = least-adopted MPOWER measure globally.",t:"TRAP: One might expect 'monitoring' to be least adopted; actually it's 'taxation'."},
+  {n:78,s:"8.17",q:"Which state accounts for 45% of India's tobacco production?",o:["Andhra Pradesh","Karnataka","Gujarat","Uttar Pradesh"],a:2,e:"Gujarat accounts for 45% of India's tobacco production with highest productivity, followed by Andhra Pradesh.",t:"Gujarat (45%, highest productivity) → AP. Not AP being highest producer."},
+  {n:79,s:"8.18",q:"The Global Digital Compact is:",o:["A standalone UN treaty","Annexed as part of the Pact for the Future","A resolution by UN Security Council","An initiative of the ITU"],a:1,e:"Global Digital Compact is annexed as part of the 'Pact for the Future', adopted at Summit of the Future (Sep 2024).",t:"TRAP: It's annexed to Pact for Future — not a standalone document."},
+  {n:80,s:"8.18",q:"World's first AI minister (an AI-generated bot named Diella) was appointed in:",o:["Estonia","Japan","Albania","Singapore"],a:2,e:"Diella — AI-generated bot — was appointed as world's first AI minister in Albania for public tender management.",t:"Albania + Diella — both specific facts likely tested."},
+  {n:81,s:"8.18",q:"The Visakhapatnam Declaration was adopted at which National Conference?",o:["25th","26th","28th","30th"],a:2,e:"Visakhapatnam Declaration adopted at the 28th National Conference on e-Governance.",t:"28th edition — specific numerical fact."},
+  {n:82,s:"8.18",q:"In PGI 2.0 (2023-24), which state/UT was the LOWEST performer?",o:["Bihar","Arunachal Pradesh","Jharkhand","Meghalaya"],a:3,e:"Meghalaya = only state in the 10th grade (Akanshi-3). Chandigarh = top performer (Prachesta-1).",t:"Meghalaya = worst; Chandigarh = best. Remember both ends."},
+  {n:83,s:"8.18",q:"No state/UT achieved the top four grades in PGI 2.0 (2023-24). What are these top four grades?",o:["Uttam, Atti-Uttam, Utkarsh, Daksh","Daksh, Utkarsh, Atti-Uttam, Uttam","Prachesta-1, Prachesta-2, Prachesta-3, Uttam","Akanshi-1, Akanshi-2, Prachesta-1, Prachesta-2"],a:1,e:"Top 4 grades: Daksh, Utkarsh, Atti-Uttam, Uttam — no state/UT achieved any of these.",t:"Know the grade names — Daksh is highest, then Utkarsh, Atti-Uttam, Uttam."},
+  {n:84,s:"8.18",q:"MERITE scheme's total budget is ₹4200 crore. The World Bank loan component is:",o:["₹1000 crore","₹1500 crore","₹2100 crore","₹3000 crore"],a:2,e:"World Bank loan = ₹2100 crore (exactly half of total ₹4200 crore budget).",t:"Total = ₹4200 crore; WB loan = ₹2100 crore (50%). Remember the ratio."},
+  {n:85,s:"8.18",q:"MERITE scheme benefits how many technical institutions?",o:["175","200","250","275"],a:3,e:"275 technical institutions = 175 engineering institutions + 100 polytechnics.",t:"175 + 100 = 275. Don't confuse 175 (engineering) with total 275."},
+  {n:86,s:"8.18",q:"GNAFCC (WHO's age-friendly cities network) was established in:",o:["2005","2007","2010","2015"],a:2,e:"GNAFCC established in 2010. Has 1300 members from 51 countries. Kozhikode = recent Indian member.",t:"2010 — not 2005 or 2015."},
+  {n:87,s:"8.18",q:"India's Universal Immunization Programme (UIP) covers how many diseases?",o:["9 diseases","10 diseases","12 diseases","14 diseases"],a:2,e:"UIP covers 12 diseases: 9 nationwide + 3 region-specific. WHO/UNICEF 2024 dataset covers 14 diseases — different count.",t:"TRAP: UIP = 12; WHO/UNICEF dataset = 14. Read question carefully!"},
+  {n:88,s:"8.18",q:"India reduced its zero-dose children by what percentage in 2024?",o:["25%","33%","43%","50%"],a:2,e:"India reduced zero-dose children by 43% in 2024 (from 1.6 million to 0.9 million).",t:"43% reduction — 1.6M to 0.9M."},
+  {n:89,s:"8.18",q:"Which Article mandates municipalities to control the stray dog population?",o:["Article 48A","Article 51A(g)","Article 243W","Article 246"],a:2,e:"Article 243W = municipalities to control stray dogs. Article 51A(g) = fundamental duty of compassion for living creatures.",t:"Art 243W = municipalities; Art 51A(g) = fundamental duty. Both relevant but for different purposes."},
+  {n:90,s:"8.18",q:"UIP was initially launched in 1978 as:",o:["National Immunization Programme","Expanded Programme on Immunization","Universal Child Immunization","Mission Indradhanush"],a:1,e:"UIP initially launched as Expanded Programme on Immunization (EPI) in 1978, rebranded as UIP in 1985.",t:"EPI (1978) → UIP (1985). Mission Indradhanush is a much later initiative."},
+  {n:91,s:"8.7.2",q:"Under Forest Rights Act, who is the FINAL approving authority for forest rights claims?",o:["Gram Sabha","Sub-Divisional Level Committee","District Level Committee (DLC)","State Level Monitoring Committee"],a:2,e:"DLC (District Level Committee) = FINAL approving authority. Gram Sabha verifies; SDLC reviews; DLC decides.",t:"Three-tier process: Gram Sabha → SDLC → DLC (final). DLC is the answer."},
+  {n:92,s:"8.7.2",q:"OTFDs under FRA must have resided in forests for at least how many generations before which date?",o:["2 generations before 13 Dec 2005","3 generations before 13 Dec 2005","5 generations before 26 Jan 1950","3 generations before 15 Aug 1947"],a:1,e:"OTFD = 3 GENERATIONS prior to 13 December 2005 primarily residing in and depending on the forest.",t:"Both conditions: 3 generations AND 13 December 2005. Both must be remembered."},
+  {n:93,s:"8.7.2",q:"Forest rights under FRA are registered in names of:",o:["Male head of household only","Female head of household only","Both spouses jointly (if married)","All adult family members"],a:2,e:"Rights under FRA are JOINTLY REGISTERED in names of both spouses (if married).",t:"Joint registration in both spouses' names — not male head alone."},
+  {n:94,s:"8.7.2",q:"In the Niyamgiri (Orissa Mining Corp) case 2013, the Supreme Court sided with:",o:["Vedanta Company's mining rights","Tribal communities' cultural & spiritual rights","Odisha state government","Ministry of Environment"],a:1,e:"SC recognised tribal's cultural, religious and spiritual rights on Niyamgiri Hill over Vedanta's bauxite mining claim.",t:"TRAP: SC REJECTED Vedanta. Recognised tribal rights. Don't mix up the victor."},
+  {n:95,s:"8.7.1",q:"Adi Karmayogi Abhiyan aims to train how many tribal changemakers?",o:["10 lakh","15 lakh","20 lakh","25 lakh"],a:2,e:"Aims to train and mobilize 20 LAKH tribal changemakers across 1 lakh villages in 550 districts.",t:"20 lakh changemakers + 1 lakh villages + 550 districts — remember all three numbers."},
+  {n:96,s:"8.7.1",q:"Janjatiya Gaurav Varsh runs from:",o:["15 Nov 2023 to 15 Nov 2024","15 Nov 2024 to 15 Nov 2025","15 Aug 2024 to 15 Aug 2025","26 Jan 2025 to 26 Jan 2026"],a:1,e:"15 November 2024 to 15 November 2025 — commemorates Bhagwan Birsa Munda's 150th birthday.",t:"November to November (Birsa Munda's birthday = November 15). Not August or January."},
+  {n:97,s:"8.3",q:"A foreign-origin spouse of an OCI cardholder is eligible for OCI if their marriage has been registered for at least:",o:["1 year before application","2 years before application","3 years before application","5 years before application"],a:1,e:"Foreign-origin spouse of Indian citizen or OCI cardholder can apply for OCI if marriage registered for AT LEAST 2 years before presenting the application.",t:"2 years — not 1 or 3 years."},
+  {n:98,s:"8.10",q:"By how many percentage points did women's representation in Parliament change in GGI 2025?",o:["Increased from 13.8% to 14.7%","Decreased from 14.7% to 13.8%","Remained at 14.7%","Decreased from 15.2% to 13.8%"],a:1,e:"Women's representation in Parliament FELL from 14.7% to 13.8% — a decline under Political Empowerment dimension.",t:"Fell (not rose) — Political Empowerment dimension declined despite overall score improvement."},
+  {n:99,s:"8.11",q:"India's undernourishment affects how many people as per GHI 2025?",o:["150 million","162 million","172 million","180 million"],a:2,e:"Undernourishment affects 172 million people in India — 13.5 million MORE than in 2016.",t:"172 million — and the increase of 13.5 million from 2016 is also a testable fact."},
+  {n:100,s:"8.6",q:"Under SVAMITVA, which component creates GIS maps to support Gram Panchayat Development Plans?",o:["CORS Network","Drone Mapping","Gram Manchitra Enhancement","IEC Initiatives"],a:2,e:"Gram Manchitra Enhancement uses drone-based spatial data to support Gram Panchayat Development Planning (GPDP).",t:"Gram Manchitra = GIS maps for GPDP. CORS = geo-referencing. Drone Mapping = property maps. Different purposes."},
+  {n:101,s:"8.18",q:"AI for Good Global Summit is organized by which UN body?",o:["UNDP","UNESCO","ITU (International Telecommunication Union)","UNICEF"],a:2,e:"AI for Good Global Summit has been organized by ITU (International Telecommunication Union) since 2017.",t:"ITU — not UNESCO or UNDP. ITU deals with telecommunications & digital technologies."},
+  {n:102,s:"8.2",q:"Before becoming a statutory body in 2016, UIDAI was an attached office of which body since 2009?",o:["Ministry of Finance","Ministry of IT","Planning Commission","Cabinet Secretariat"],a:2,e:"Before 2016, UIDAI was an attached office of the Planning Commission from 2009.",t:"Planning Commission (now NITI Aayog) — not Ministry of IT or Finance."},
+  {n:103,s:"8.13",q:"The SC case that affirmed maternity leave as part of reproductive rights under Art 21 (2025) is:",o:["Suchita Srivastava v. Chandigarh Administration","Umadevi v. Govt of Tamil Nadu, 2025","Puttaswamy v. UoI","Navtej Singh Johar v. UoI"],a:1,e:"Umadevi v. Govt of Tamil Nadu, 2025 ruled maternity leave = essential component of woman's reproductive rights under Art 21.",t:"Umadevi 2025 = maternity leave + Art 21. Suchita Srivastava = earlier case on reproductive choices referenced within this judgment."},
+  {n:104,s:"8.12",q:"POSHAN Abhiyaan covers which target groups?",o:["Only children 0–3 years","Children 0–6 years, adolescent girls, and mothers","All children below 14 years","Pregnant women and lactating mothers only"],a:1,e:"POSHAN Abhiyaan targets: children 0–6 years, adolescent girls, and mothers.",t:"0–6 years (not 0–3); plus adolescent girls + mothers — three distinct groups."},
+  {n:105,s:"8.18",q:"Which statement about UDISE+ 2024-25 is CORRECT?",o:["Total teachers declined for first time","Teacher count crossed 1 crore for first time since UDISE+ began","GER at secondary level improved to 85%","Dropout rate at secondary level fell below 5%"],a:1,e:"Total teachers crossed 1 CRORE mark for first time since beginning of UDISE+ (a 6% rise from 2022-23).",t:"1 crore teachers milestone — for the first time. GER at secondary = 68.5% (not 85%). Dropout secondary = 8.2% (not below 5%)."},
+  {n:106,s:"8.7",q:"PM Janjati Adivasi Nyaya Maha Abhiyan focuses on which communities?",o:["All Scheduled Tribes","75 PVTGs across 18 states & 1 UT","Top 10 most marginalised STs","Tribal communities in Sixth Schedule areas"],a:1,e:"PM JANMAN: Focused development of 75 PVTGs across 18 states & 1 UT through 11 interventions by 9 Ministries in 3 years.",t:"75 PVTGs + 18 states + 1 UT + 11 interventions + 9 Ministries + 3 years — know all the numbers."},
+  {n:107,s:"8.9",q:"Which provision of BNS 2023 deals with obscenity?",o:["Section 279","Section 292","Section 294","Section 311"],a:2,e:"BNS 2023, Section 294: defines obscenity and criminalises its dissemination including in electronic form.",t:"Section 294 of BNS 2023 — specific section number for obscenity."},
+  {n:108,s:"8.5",q:"The Kaveri portal for land registration reform belongs to which state?",o:["Kerala","Tamil Nadu","Karnataka","Andhra Pradesh"],a:2,e:"Kaveri portal = Karnataka for land registration reform. Dharani = Telangana; Banglarbhumi = West Bengal.",t:"Kaveri (river) → Karnataka. Don't confuse Kaveri with Kerala or Tamil Nadu (also have river Cauvery)."},
+  {n:109,s:"8.14",q:"The ULLAS App uses which portal for regional language content delivery?",o:["SWAYAM Portal","DIKSHA Portal","e-Pathshala","NDEAR"],a:1,e:"ULLAS uses regional languages via DIKSHA Portal and ULLAS App/Portal.",t:"DIKSHA (not SWAYAM or e-Pathshala) for ULLAS language delivery."},
+  {n:110,s:"8.18",q:"The Intensified Mission Indradhanush 5.0 has special focus on improving coverage of which vaccines?",o:["Polio and DPT","Hepatitis B and TB","Measles and Rubella","Rotavirus and Pneumococcal"],a:2,e:"IMI 5.0 campaign has special focus on improvement of Measles and Rubella vaccination coverage.",t:"Measles and Rubella specifically — not Polio or Hepatitis B for IMI 5.0."},
+  {n:111,s:"8.4",q:"Which religious minorities from Pakistan/Bangladesh/Afghanistan are given passport/visa exemption under 2025 Order if entered by Dec 31, 2024?",o:["Muslims, Hindus, Christians, Sikhs, Buddhists, Jains","Hindus, Sikhs, Buddhists, Jains, Parsis, Christians","All minorities except Muslims","Only Hindus and Sikhs"],a:1,e:"Six religions: Hindus, Sikhs, Buddhists, Jains, Parsis, and Christians — from Afghanistan, Bangladesh, Pakistan — even with invalid documents.",t:"Exactly 6 religions (mirroring CAA). Muslims not included. Parsis often forgotten."},
+  {n:112,s:"8.8",q:"Under JJ Act 2015, what is the maximum punishment for 'serious offences'?",o:["Up to 3 years","Between 3 to 7 years","More than 7 years","Minimum 7 years"],a:1,e:"Serious offences = imprisonment between 3 to 7 years. Heinous = minimum 7 years. Petty = up to 3 years.",t:"Three categories: Petty (up to 3), Serious (3–7), Heinous (minimum 7). Know all three!"},
+  {n:113,s:"8.15",q:"In Swachh Survekshan, what is the weightage for Swachh Survekshan data vs Certification?",o:["70:30","80:20","60:40","75:25"],a:1,e:"Swachh Survekshan data (from ULBs + documents + field) = 80% | Certification (ODF+/ODF++/Water+) = 20%.",t:"80:20 ratio — not 70:30 or 60:40."},
+  {n:114,s:"8.7.2",q:"CFRMC (Community Forest Resource Management Committee) is formed by which body?",o:["District Collector","Sub-Divisional Officer","Gram Sabha","State Government"],a:2,e:"CFRMC is formed by the Gram Sabha for carrying out conservation and management of wildlife, forest, and biodiversity.",t:"Gram Sabha forms CFRMC — not the government or collector."},
+  {n:115,s:"8.2",q:"UIDAI operates under which Ministry?",o:["Ministry of Home Affairs","Ministry of Finance","Ministry of Electronics & IT (MeitY)","Ministry of Science & Technology"],a:2,e:"UIDAI operates under Ministry of Electronics and Information Technology (MeitY).",t:"TRAP: UIDAI = MeitY; Census Registrar General = MHA. Two different ministries for Aadhaar vs Census."},
+  {n:116,s:"8.8",q:"Which monitoring body oversees the JJ system at the National level?",o:["NCPCR","SCPCR","CARA","National Human Rights Commission"],a:0,e:"National level monitoring = NCPCR (National Commission for Protection of Child Rights). State level = SCPCR.",t:"NCPCR (national) vs SCPCR (state) — both CPC-related, different levels."},
+  {n:117,s:"8.10",q:"According to GGI 2025, how many years will it take to reach full global gender parity?",o:["100 years","112 years","123 years","150 years"],a:2,e:"It will take 123 years to reach full gender parity globally at current rates.",t:"123 years — a specific striking number often quoted in exam context."},
+  {n:118,s:"8.16",q:"NAPDDR covers which time period?",o:["2015–2020","2018–2025","2020–2025","2021–2026"],a:1,e:"NAPDDR = National Action Plan for Drug Demand Reduction, covering 2018–2025.",t:"2018–25 for NAPDDR. NMBA = 2020. Different programmes, different years."},
+  {n:119,s:"8.6",q:"SVAMITVA scheme is implemented by which Ministry in collaboration with Survey of India?",o:["Ministry of Rural Development","Ministry of Housing & Urban Affairs","Ministry of Panchayati Raj","Ministry of Land Resources"],a:2,e:"SVAMITVA is implemented by Ministry of Panchayati Raj in collaboration with State Revenue Depts, State PR Depts, and Survey of India.",t:"Ministry of Panchayati Raj — not Rural Development or Housing."},
+  {n:120,s:"8.17",q:"The '3 by 35' Initiative by WHO aims to raise prices of which products by what percentage by 2035?",o:["Tobacco and alcohol by 30% by 2030","Tobacco, alcohol, and sugary drinks by 50% by 2035","Tobacco products only by 50% by 2030","Junk food and tobacco by 35% by 2035"],a:1,e:"3 by 35 = increase prices of THREE products (tobacco, alcohol, sugary drinks) by at least 50% by 2035.",t:"Exactly three products: tobacco, alcohol, sugary drinks. 50% increase. By 2035."},
+  {n:121,s:"8.18",q:"SAMPADA 2.0 is a successful e-governance model from which state?",o:["Maharashtra","Madhya Pradesh","Karnataka","Rajasthan"],a:1,e:"SAMPADA 2.0 is from Madhya Pradesh, highlighted as a successful model in the Visakhapatnam Declaration.",t:"SAMPADA 2.0 = MP; eKhata = Bengaluru (Karnataka); Rohini GP = Maharashtra. State-model mapping!"},
+  {n:122,s:"8.5",q:"In K Gopi v Sub Registrar Case 2025, what did the Supreme Court hold about sub-registrars?",o:["They can verify ownership before registration","They can refuse registration if title is unclear","They CANNOT check title/ownership — only verify paperwork is in order","They have full authority over registration including ownership"],a:2,e:"SC held Registration Act 1908 does NOT empower sub-registrars to check title/ownership. Their mandate is only to verify paperwork is in order and parties signed voluntarily.",t:"Sub-registrars = paperwork only. Title checking is NOT their mandate."},
+  {n:123,s:"8.18",q:"UDISE+ data shows female teachers as a percentage of total teachers in 2024-25 is:",o:["48.3%","51.5%","54.2%","57.1%"],a:2,e:"Female teachers = 54.2% in 2024-25 (up from 53.3% in 2023-24). Girls enrolment = 48.3%.",t:"54.2% female teachers; 48.3% girls enrolment — don't confuse teacher % with student %."},
+  {n:124,s:"8.3",q:"Foreign military personnel who are serving are eligible for OCI. True or False?",o:["True","False — serving or retired foreign military are NOT entitled to OCI","True only for retired military","True only if they are of Indian origin"],a:1,e:"Foreign military personnel, whether SERVING OR RETIRED, are NOT entitled to OCI.",t:"TRAP: Both serving AND retired — neither category is eligible for OCI."},
+  {n:125,s:"8.7",q:"Under the Fifth Schedule, notification of a new Scheduled Area takes place through:",o:["Governor's Proclamation","President's Order","State Legislature resolution","Parliament's Act"],a:1,e:"Notification of an area as Scheduled Area within a State takes place through President's Order.",t:"President's Order — not Governor's Proclamation or Parliament's Act."},
+  {n:126,s:"8.14",q:"What is the definition of a 'Digitally Literate Household' under Digi Keralam?",o:["All members can use smartphones","At least one member (5+ years) can operate computer AND use internet","At least half the members are digitally literate","Head of family can operate computer"],a:1,e:"Digitally Literate Household = at least ONE member (5 years of age or older) can operate computer AND use internet.",t:"One member (age 5+), computer AND internet — both conditions needed."},
+  {n:127,s:"8.12",q:"Obesity in the 5–19 age group has grown since 2000 by how much?",o:["Doubled (from 4.7% to 9.4%)","Tripled (from 3% to 9.4%)","Quadrupled (from 2.4% to 9.4%)","Increased 5x (from 1.9% to 9.4%)"],a:1,e:"Obesity among 5–19 has TRIPLED since 2000, rising from 3% to 9.4%.",t:"Tripled — from 3% to 9.4%. Not doubled or quadrupled."},
+  {n:128,s:"8.18",q:"India achieved which two major UIP milestones?",o:["Measles-free (2012) and Polio-free (2014)","Polio-free (2014) and Neonatal tetanus elimination (2015)","TB-free (2015) and Polio-free (2014)","Rubella-free (2016) and Polio-free (2014)"],a:1,e:"India's UIP achievements: Polio-Free India (2014) and Neonatal tetanus elimination (2015).",t:"Two achievements: Polio-free (2014) + Neonatal tetanus (2015). Don't substitute with other diseases."},
+  {n:129,s:"8.8",q:"In JJ Act 2015, 'petty offences' are those with maximum punishment of:",o:["Up to 1 year","Up to 2 years","Up to 3 years","Up to 5 years"],a:2,e:"Petty offences = maximum imprisonment up to 3 years. Serious = 3–7 years. Heinous = minimum 7 years.",t:"Up to 3 years = petty. Know the exact ceiling for each category."},
+  {n:130,s:"8.18",q:"PGI 2.0 evaluates states across how many grades out of 1000 points?",o:["5 grades","7 grades","10 grades","12 grades"],a:2,e:"PGI 2.0 evaluates across 10 grades out of 1000 points across 73 indicators.",t:"10 grades (from Daksh at top to Akanshi-3 at bottom), 1000 points, 73 indicators."},
+  {n:131,s:"8.5",q:"Banglarbhumi platform provides easy access to land and property records in which state?",o:["Bihar","Odisha","West Bengal","Assam"],a:2,e:"Banglarbhumi = West Bengal's portal for easy access to land and property records.",t:"Banglarbhumi = West Bengal. Dharani = Telangana. Kaveri = Karnataka."},
+  {n:132,s:"8.17",q:"In 2023, India became the first country to apply tobacco control regulations to:",o:["Social media advertising","Digital streaming content","International trade in tobacco","E-cigarette sales"],a:1,e:"India became first country in 2023 to apply tobacco control regulations to DIGITAL STREAMING CONTENT.",t:"Digital streaming content specifically — not social media or e-cigarettes."},
+  {n:133,s:"8.7",q:"Which institution manages culture, resources, and dispute resolution alongside formal Panchayats in tribal areas?",o:["Tribes Advisory Council","Autonomous District Council","Adivasi Sabhas/Tribal Panchayats (Customary Tribal Institutions)","District Mineral Foundation"],a:2,e:"Customary Tribal Institutions (Adivasi Sabhas/Tribal Panchayats) manage culture, resources, and dispute resolution alongside formal Panchayats.",t:"Customary tribal institutions — different from formal statutory bodies like TAC or ADC."},
+  {n:134,s:"8.3",q:"OCI cardholders are permitted to visit national parks and wildlife sanctuaries at which entry fee rate?",o:["No entry fees","Foreign rates","Domestic (Indian) entry fees","50% of foreign rates"],a:2,e:"OCI cardholders are charged DOMESTIC entry fees for visiting national parks and wildlife sanctuaries.",t:"Domestic rates — a specific benefit often missed. They're treated like Indian citizens for entry fees."},
+  {n:135,s:"8.18",q:"MERITE scheme covers which duration?",o:["2023-24 to 2027-28","2024-25 to 2028-29","2025-26 to 2029-30","2026-27 to 2030-31"],a:2,e:"MERITE scheme budget covers 2025-26 to 2029-30 (5-year period).",t:"2025-26 to 2029-30 — five-year scheme."},
+  {n:136,s:"8.7.3",q:"What is the approximate total PVTG population as estimated by the recent centre habitation-level survey?",o:["30.56 lakh","38.22 lakh","45.56 lakh","52.31 lakh"],a:2,e:"Recent centre habitation-level survey estimated PVTG population at 45.56 lakh.",t:"45.56 lakh — specific numerical fact."},
+  {n:137,s:"8.6",q:"What does SVAMITVA stand for?",o:["Survey of Villages and Mapping with Innovative Technology in Village Areas","Survey of Villages and Mapping with Improvised Technology in Village Areas","Systematic Village Assessment and Mapping Integrated Technology for Village Administration","Survey and Verification of Assets and Mapping in Traditional Village Areas"],a:1,e:"SVAMITVA = Survey of Villages and Mapping with IMPROVISED Technology in Village Areas.",t:"'Improvised' not 'Innovative' — a subtle word trap."},
+  {n:138,s:"8.16",q:"The Commission on Narcotic Drugs (CND) was established by which body in which year?",o:["UNODC in 1997","ECOSOC in 1946","UN General Assembly in 1961","WHO in 1948"],a:1,e:"CND was established by UN's ECOSOC (Economic and Social Council) resolution in 1946.",t:"CND = ECOSOC 1946. UNODC = established 1997. Two different bodies, different years."},
+  {n:139,s:"8.15",q:"Swachh Shehar Jodi (SSJ) initiative involves how many mentor cities?",o:["50","60","72","78"],a:2,e:"SSJ = 72 mentor cities + approximately 200 mentee cities.",t:"72 mentor cities — and Swachh City Partnership (from Survekshan Awards) involves 78 top cities. Different numbers for different initiatives!"},
+  {n:140,s:"8.12",q:"Under POSHAN Abhiyaan, funding for UTs WITHOUT a legislature is:",o:["60:40 (Centre:UT)","75:25 (Centre:UT)","90:10 (Centre:UT)","100% Central"],a:3,e:"For UTs without legislature: 100% Central funding. For states/UTs with legislature: 60:40. NE & Himalayan states: 90:10.",t:"Three different funding ratios: 60:40, 90:10, and 100% Centre. Know all three and when each applies."},
+  {n:141,s:"8.1",q:"Which Census in India is considered the last completed census?",o:["2001","2011","2021","1991"],a:1,e:"The last completed census was 2011. The 2021 Census was postponed due to COVID-19.",t:"2011 = last completed; 2021 = postponed; 2027 = upcoming (next scheduled)."},
+  {n:142,s:"8.9",q:"Which Act prohibits indecent representations of women in publications?",o:["POCSO Act","IT Act 2000","Indecent Representation of Women (Prohibition) Act, 1986","BNS 2023"],a:2,e:"Indecent Representation of Women (Prohibition) Act, 1986 prohibits publication and distribution of materials containing indecent representations of women.",t:"1986 Act — separate from POCSO (child sexual offences) or IT Act."},
+  {n:143,s:"8.11",q:"SDG-2 targets Zero Hunger by which year?",o:["2025","2030","2035","2040"],a:1,e:"SDG-2 = Zero Hunger by 2030. At current rates, this target is OUT OF REACH with 56+ countries not on track.",t:"2030 — and it's out of reach at current rates. Both facts are testable."},
+  {n:144,s:"8.7.4",q:"Pre-Matric tribal scholarships are applicable to which classes?",o:["Classes I–VIII","Classes VI–X","Classes IX–X only","Classes I–X"],a:2,e:"Pre-Matric Scholarships for ST students: applicable to CLASSES IX–X only (not all pre-matriculation classes).",t:"Only IX–X — not I–X or VI–X. Post-matric = post-secondary level."},
+  {n:145,s:"8.8.1",q:"The Hague Convention on Intercountry Adoption aims to:",o:["Ban all international adoptions","Ensure ethical, legal, transparent adoptions while preventing child trafficking","Create a global adoption registry","Standardise domestic adoption procedures"],a:1,e:"Hague Convention 1993: ensures ethical, legal, transparent international adoptions AND prevents child trafficking.",t:"Two purposes: ensure ethical adoptions + prevent child trafficking. Both are correct."},
+  {n:146,s:"8.18",q:"Global Education Monitoring Report 2024 is mandated to monitor which SDG?",o:["SDG 1","SDG 2","SDG 4","SDG 10"],a:2,e:"GEM Report is mandated by UNESCO's Education 2030 Incheon Declaration to monitor SDG 4 (Quality Education).",t:"SDG 4 = Quality Education — monitored by GEM Report. SDG 2 = Zero Hunger (GHI). Don't confuse."},
+  {n:147,s:"8.7.2",q:"Which rights under FRA are EXEMPT from prior clearances under the Forest Conservation Act, 1980?",o:["Only land rights","Only MFP collection rights","All rights under FRA","Only community rights"],a:2,e:"ALL rights under FRA are exempt from prior clearances under Forest (Conservation) Act, 1980.",t:"All FRA rights are exempt — not selective rights."},
+  {n:148,s:"8.10",q:"India's Educational Attainment score in GGI 2025 is:",o:["87.5%","91.3%","94.7%","97.1%"],a:3,e:"India scored 97.1% on Educational Attainment — indicating positive shifts in female literacy and tertiary education enrolment.",t:"97.1% — highest among India's four dimensions in GGI 2025."},
+  {n:149,s:"8.17",q:"Tobacco belongs to which plant family?",o:["Solanaceae (nightshade family)","Fabaceae (legume family)","Asteraceae (daisy family)","Poaceae (grass family)"],a:0,e:"Tobacco (N. tabacum, N. rustica) belongs to the NIGHTSHADE FAMILY (Solanaceae) and is indigenous to South America.",t:"Nightshade family (same as tomato, potato, brinjal). Indigenous to South America — not Asia or Africa."},
+  {n:150,s:"8.15",q:"What does the Accelerated Dumpsite Remediation Program announced at Swachh Survekshan 2024-25 awards aim to do?",o:["Build new solid waste plants in 100 cities","Remediate legacy waste and boost scientific waste processing capacity in 1 year","Convert all dumpsites to recycling parks by 2026","Relocate dumpsites away from urban areas"],a:1,e:"Accelerated Dumpsite Remediation Program: one-year special program to remediate LEGACY WASTE and boost SCIENTIFIC WASTE PROCESSING CAPACITY.",t:"Legacy waste + scientific waste processing — both goals. 1-year timeframe specifically."},
+];
+
+// ============================================================
+// RENDER
+// ============================================================
+let selectedAnswers = {};
+let revealedAnswers = {};
+let currentSectionIndex = 0;
+const sectionIds = sections.map(s => s.id);
+
+function switchTab(tab) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// Build sidebar
+function buildSidebar() {
+  const container = document.getElementById('sidebar-links');
+  sections.forEach((sec, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'sidebar-btn' + (idx === 0 ? ' active' : '');
+    btn.innerHTML = `<span class="sec-id">${sec.id}</span>${sec.title}`;
+    btn.onclick = () => showSection(idx);
+    container.appendChild(btn);
+  });
+}
+
+function showSection(idx) {
+  currentSectionIndex = idx;
+  document.querySelectorAll('.sidebar-btn').forEach((b, i) => {
+    b.classList.toggle('active', i === idx);
+  });
+  renderNotes(idx);
+  document.querySelector('.content').scrollTop = 0;
+  window.scrollTo(0, 0);
+}
+
+function renderNotes(idx) {
+  const sec = sections[idx];
+  const container = document.getElementById('notes-content');
+  let html = `<div class="section-card">
+    <div class="section-header">
+      <h2><span class="sec-num">${sec.id}</span> — ${sec.title}</h2>
+    </div>
+    <div class="section-body">`;
+  sec.blocks.forEach(block => {
+    html += `<div class="block"><div class="block-heading">${block.heading}</div>`;
+    block.points.forEach(pt => {
+      if (typeof pt === 'object' && pt.t) {
+        html += `<div class="point trap"><span class="trap-badge">TRAP</span>${pt.text}</div>`;
+      } else {
+        html += `<div class="point">${pt}</div>`;
+      }
+    });
+    html += `</div>`;
+  });
+  html += `</div></div>`;
+  // Nav buttons
+  html += `<div class="nav-btns">`;
+  if (idx > 0) html += `<button class="nav-btn prev" onclick="showSection(${idx-1})">← Previous</button>`;
+  else html += `<span></span>`;
+  if (idx < sections.length - 1) html += `<button class="nav-btn next" onclick="showSection(${idx+1})">Next →</button>`;
+  html += `</div>`;
+  container.innerHTML = html;
+}
+
+// MCQ filter
+function buildMcqFilter() {
+  const sel = document.getElementById('mcq-filter');
+  const sids = [...new Set(mcqs.map(m => m.s))].sort();
+  sids.forEach(id => {
+    const sec = sections.find(s => s.id === id);
+    const count = mcqs.filter(m => m.s === id).length;
+    const opt = document.createElement('option');
+    opt.value = id;
+    opt.textContent = `${id} — ${sec ? sec.title : id} (${count})`;
+    sel.appendChild(opt);
+  });
+}
+
+function renderMcqs() {
+  const filter = document.getElementById('mcq-filter').value;
+  const search = document.getElementById('mcq-search').value.toLowerCase();
+  const filtered = mcqs.filter(m => {
+    const matchSec = filter === 'all' || m.s === filter;
+    const matchSearch = m.q.toLowerCase().includes(search);
+    return matchSec && matchSearch;
+  });
+  document.getElementById('mcq-count').textContent = `Showing ${filtered.length} questions`;
+  const container = document.getElementById('mcq-list');
+  let html = '';
+  filtered.forEach((m, qi) => {
+    const globalIdx = mcqs.indexOf(m);
+    const sel = selectedAnswers[globalIdx];
+    const rev = revealedAnswers[globalIdx];
+    const isCorrect = sel === m.a;
+    html += `<div class="mcq-card${rev ? (isCorrect ? ' correct' : ' wrong') : ''}" id="mcq-${globalIdx}">
+      <div class="mcq-meta">
+        <span class="mcq-num">Q.${m.n}</span>
+        <span class="mcq-sec">§${m.s}</span>
+        <span class="mcq-trap-tag">🚨 TRAP</span>
+      </div>
+      <div class="mcq-q">${m.q}</div>
+      <div class="options">`;
+    m.o.forEach((opt, oi) => {
+      let cls = 'opt-btn';
+      if (rev) {
+        if (oi === m.a) cls += ' correct-ans';
+        else if (oi === sel && sel !== m.a) cls += ' wrong-ans';
+      } else if (sel === oi) cls += ' selected';
+      html += `<button class="${cls}" onclick="selectOpt(${globalIdx}, ${oi})"><span class="opt-label">${String.fromCharCode(65+oi)}.</span>${opt}</button>`;
+    });
+    html += `</div>`;
+    if (sel !== undefined && !rev) {
+      html += `<button class="check-btn" onclick="revealAns(${globalIdx})">Check Answer</button>`;
+    }
+    if (rev) {
+      html += `<div class="explanation">
+        <div class="exp-title">✅ EXPLANATION</div>
+        <div class="exp-text">${m.e}</div>
+        <div class="trap-title">🚨 UPSC TRAP</div>
+        <div class="trap-text">${m.t}</div>
+      </div>`;
+    }
+    html += `</div>`;
+  });
+  container.innerHTML = html;
+}
+
+function selectOpt(globalIdx, oi) {
+  if (revealedAnswers[globalIdx] !== undefined) return;
+  selectedAnswers[globalIdx] = oi;
+  renderMcqs();
+}
+
+function revealAns(globalIdx) {
+  revealedAnswers[globalIdx] = true;
+  renderMcqs();
+}
+
+function submitAll() {
+  const filter = document.getElementById('mcq-filter').value;
+  const search = document.getElementById('mcq-search').value.toLowerCase();
+  const filtered = mcqs.filter(m => {
+    const matchSec = filter === 'all' || m.s === filter;
+    const matchSearch = m.q.toLowerCase().includes(search);
+    return matchSec && matchSearch;
+  });
+  // Reveal all and calculate score
+  filtered.forEach(m => {
+    const gi = mcqs.indexOf(m);
+    revealedAnswers[gi] = true;
+  });
+  let correct = 0;
+  filtered.forEach(m => {
+    const gi = mcqs.indexOf(m);
+    if (selectedAnswers[gi] === m.a) correct++;
+  });
+  const total = filtered.length;
+  const pct = Math.round(correct / total * 100);
+  const scoreDiv = document.getElementById('score-display');
+  scoreDiv.innerHTML = `<div class="score-box ${pct >= 70 ? 'score-good' : 'score-bad'}">
+    Score: ${correct} / ${total} (${pct}%) — ${pct >= 80 ? '🎯 Excellent!' : pct >= 60 ? '👍 Good effort!' : '📚 Keep practicing!'}
+  </div>`;
+  renderMcqs();
+}
+
+function resetQuiz() {
+  selectedAnswers = {};
+  revealedAnswers = {};
+  document.getElementById('score-display').innerHTML = '';
+  renderMcqs();
+}
+
+// INIT
+buildSidebar();
+renderNotes(0);
+buildMcqFilter();
+renderMcqs();
+</script>
+</body>
+</html>
